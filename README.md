@@ -38,6 +38,16 @@ UMC 11기 해커톤 B팀 Frontend 레포지토리입니다.
 | Library | React |
 | Language | TypeScript |
 | Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| Package Manager | pnpm |
+
+## 🚀 실행 방법
+
+```bash
+pnpm install
+pnpm dev
+```
 
 ## 🤝 협업 규칙
 
@@ -63,6 +73,14 @@ UMC 11기 해커톤 B팀 Frontend 레포지토리입니다.
 | `refactor` | 기능 변화 없는 코드 개선 |
 | `docs` | 문서 수정 |
 | `chore` | 설정, 패키지 등 기타 작업 |
+
+### PR
+
+- `main`과 `develop`에는 직접 푸시하지 않고 PR로만 병합합니다.
+- 제목은 커밋 메시지와 같이 `타입: 작업 내용` 형식으로 작성합니다.
+- PR 하나에는 한 가지 작업만 담고, 본문은 템플릿에 맞춰 작성합니다.
+- 팀원 승인은 필수가 아니며, CodeRabbit 리뷰를 확인하고 반영한 뒤 작성자가 병합합니다.
+- 병합은 **Merge commit** 방식으로 합니다.
 
 ## 👥 팀원
 
