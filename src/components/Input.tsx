@@ -8,7 +8,8 @@ interface InputProps extends ComponentProps<'input'> {
 }
 
 export default function Input({ label, helperText, error, className = '', ...props }: InputProps) {
-  const id = useId()
+  const generatedId = useId()
+  const id = props.id ?? generatedId
   const message = error || helperText
 
   return (
