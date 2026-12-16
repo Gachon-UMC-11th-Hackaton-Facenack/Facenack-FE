@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+reviews:
+  auto_review:
+    # 기본 브랜치(main) 외에 리뷰할 PR 대상 브랜치
+    base_branches:
+      - develop
