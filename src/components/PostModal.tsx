@@ -74,7 +74,14 @@ export default function PostModal({
   }
 
   return (
-    <Modal key="consent" labelledBy="post-modal-title" onClose={onClose} className="w-[560px]">
+    <Modal
+      key="consent"
+      labelledBy="post-modal-title"
+      onClose={onClose}
+      // 요청을 보낸 뒤에는 취소할 수 없으므로 결과가 올 때까지 닫지 않는다.
+      locked={status === 'posting'}
+      className="w-[560px]"
+    >
       <div className="flex flex-col gap-[22px]">
         <h2 id="post-modal-title" className="text-title-m">
           커뮤니티에 올릴까요?
@@ -105,7 +112,7 @@ export default function PostModal({
           onChange={(event) => setIsAgreed(event.target.checked)}
         />
         <div className="grid grid-cols-2 gap-3">
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" disabled={status === 'posting'} onClick={onClose}>
             취소
           </Button>
           <Button disabled={!isAgreed || status === 'posting'} onClick={submit}>

@@ -50,6 +50,8 @@ function PostList({ sort, onSortChange }: PostListProps) {
   const [hasNext, setHasNext] = useState(false)
   const [status, setStatus] = useState<'loading' | 'idle' | 'failed'>('loading')
 
+  // 중복을 걸러낸 개수가 아니라 서버에서 받은 개수로 다음 위치를 센다.
+  const [nextOffset, setNextOffset] = useState(0)
   // 같은 위치를 다시 요청할 수 있도록 객체로 둔다.
   const [query, setQuery] = useState({ offset: 0 })
 
@@ -63,6 +65,7 @@ function PostList({ sort, onSortChange }: PostListProps) {
           const seen = new Set(previous.map((post) => post.postId))
           return [...previous, ...page.content.filter((post) => !seen.has(post.postId))]
         })
+        setNextOffset(query.offset + page.content.length)
         setHasNext(page.hasNext)
         setStatus('idle')
       },
@@ -77,7 +80,7 @@ function PostList({ sort, onSortChange }: PostListProps) {
 
   const loadMore = () => {
     setStatus('loading')
-    setQuery({ offset: posts?.length ?? 0 })
+    setQuery({ offset: nextOffset })
   }
 
   if (!posts) {
