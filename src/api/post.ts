@@ -41,3 +41,48 @@ export const getPosts = (sort: PostSort, offset: number, limit: number) =>
   readPublic<{ content: Post[]; hasNext: boolean }>(
     `/api/posts?sort=${sort}&offset=${offset}&limit=${limit}`,
   )
+
+export type PostDetail = Post & { content: string }
+
+export interface Comment {
+  commentId: number
+  nickname: string
+  content: string
+  isMine: boolean
+  createdAt: string
+}
+
+export type ReportReason = 'UNAUTHORIZED_FACE' | 'HARASSMENT' | 'INAPPROPRIATE_IMAGE' | 'SPAM'
+
+export interface ReportTarget {
+  type: 'posts' | 'comments'
+  id: number
+}
+
+const json = (body: unknown): RequestInit => ({
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+})
+
+export const getPost = (postId: number) => readPublic<PostDetail>(`/api/posts/${postId}`)
+
+export const deletePost = (postId: number) =>
+  send<null>(`/api/posts/${postId}`, { method: 'DELETE' })
+
+export const setLike = (postId: number, liked: boolean) =>
+  send<{ liked: boolean; likeCount: number }>(`/api/posts/${postId}/likes`, {
+    method: liked ? 'POST' : 'DELETE',
+  })
+
+export const getComments = (postId: number) =>
+  readPublic<{ comments: Comment[]; totalCount: number }>(`/api/posts/${postId}/comments`)
+
+export const createComment = (postId: number, content: string) =>
+  send<{ commentId: number }>(`/api/posts/${postId}/comments`, json({ content }))
+
+export const deleteComment = (commentId: number) =>
+  send<null>(`/api/comments/${commentId}`, { method: 'DELETE' })
+
+export const report = ({ type, id }: ReportTarget, reason: ReportReason) =>
+  send<{ reportId: number }>(`/api/${type}/${id}/reports`, json({ reason }))
