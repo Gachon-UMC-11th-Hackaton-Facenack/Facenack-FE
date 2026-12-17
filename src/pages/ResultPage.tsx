@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { tokenStorage } from '../api/client'
 import type { Generation } from '../api/generation'
+import { createPost } from '../api/post'
 import bronzeCrown from '../assets/crown/bronze.webp'
 import goldCrown from '../assets/crown/gold.webp'
 import silverCrown from '../assets/crown/silver.webp'
@@ -10,6 +11,7 @@ import Button from '../components/Button'
 import CompositePhoto from '../components/CompositePhoto'
 import Header from '../components/Header'
 import Mascot from '../components/Mascot'
+import PostModal from '../components/PostModal'
 import StoreBackground from '../components/StoreBackground'
 import Toast from '../components/Toast'
 import { useMember } from '../hooks/useMember'
@@ -27,6 +29,7 @@ export default function ResultPage() {
   const [searchParams] = useSearchParams()
   const { nickname, logout } = useMember()
   const [isPosted, setIsPosted] = useState(false)
+  const [isPostModalOpen, setIsPostModalOpen] = useState(false)
   const state = useLocation().state as ResultPageState | null
   const generation = state?.generation ?? (import.meta.env.DEV ? mockGeneration : null)
   // TODO: 레어 여부가 API 응답에 추가되면 교체한다. 지금은 개발 서버에서 ?rare로만 확인한다.
@@ -77,8 +80,7 @@ export default function ResultPage() {
                 {isPosted ? (
                   <Button onClick={() => navigate('/community')}>커뮤니티에서 보기</Button>
                 ) : (
-                  // TODO: 게시 동의 모달(화면 07)을 거쳐 게시 API를 호출한다.
-                  <Button onClick={() => setIsPosted(true)}>커뮤니티에 올리기</Button>
+                  <Button onClick={() => setIsPostModalOpen(true)}>커뮤니티에 올리기</Button>
                 )}
                 <Button variant="secondary" onClick={() => navigate('/face')}>
                   다시 찍기
@@ -88,37 +90,20 @@ export default function ResultPage() {
           </main>
         </div>
       </StoreBackground>
+      {isPostModalOpen && (
+        <PostModal
+          photoUrl={generation.resultImageUrl}
+          nickname={nickname}
+          onSubmit={async () => {
+            // 예시 데이터는 서버에 없으므로 요청하지 않고 완료 화면만 보여준다.
+            if (import.meta.env.DEV && generation === mockGeneration) return
+            await createPost(generation.generationId)
+          }}
+          onPosted={() => setIsPosted(true)}
+          onClose={() => setIsPostModalOpen(false)}
+        />
+      )}
     </>
-  )
-}
-
-interface PhotoProps {
-  src?: string
-  alt: string
-  className: string
-}
-
-/** 사진이 없거나 불러오지 못하면 같은 크기의 회색 칸을 보여준다. */
-function Photo({ src, alt, className }: PhotoProps) {
-  const [failedSrc, setFailedSrc] = useState<string>()
-
-  if (src && src !== failedSrc) {
-    return (
-      <CompositePhoto
-        src={src}
-        alt={alt}
-        className={className}
-        onError={() => setFailedSrc(src)}
-      />
-    )
-  }
-
-  return (
-    <div
-      className={`flex items-center justify-center bg-neutral-200 text-caption text-neutral-600 ${className}`}
-    >
-      {alt}
-    </div>
   )
 }
 
@@ -161,13 +146,17 @@ function PhotoPanel({ title, snack, facePhotoUrl, compositeUrl }: PhotoPanelProp
             내 얼굴
           </figcaption>
           <div className="size-[188px] rounded-xl bg-white p-1.5">
-            <Photo src={facePhotoUrl} alt="촬영한 내 사진" className="size-full rounded-lg" />
+            <CompositePhoto
+              src={facePhotoUrl}
+              alt="촬영한 내 사진"
+              className="size-full rounded-lg"
+            />
           </div>
         </figure>
         <figure className="flex flex-col items-center gap-3">
           <figcaption className="rounded-lg bg-white px-[22px] py-2.5">실제 과자</figcaption>
           <div className="size-[188px] rounded-xl bg-white p-1.5">
-            <Photo
+            <CompositePhoto
               src={snack.imageUrl}
               alt={snack.name}
               className="size-full rounded-lg"
@@ -192,7 +181,7 @@ function PhotoPanel({ title, snack, facePhotoUrl, compositeUrl }: PhotoPanelProp
       </div>
 
       <div className="relative h-[420px]">
-        <Photo
+        <CompositePhoto
           src={compositeUrl}
           alt={`${title} 합성 사진`}
           className="size-[376px] rounded-2xl"
@@ -263,7 +252,7 @@ function Ranking({ rankings, snack }: Pick<Generation, 'rankings' | 'snack'>) {
                 alt=""
                 className={`absolute ${isFirst ? '-top-[46px] size-18' : '-top-[38px] size-16'}`}
               />
-              <Photo
+              <CompositePhoto
                 // TODO: rankings에 이미지 주소가 추가되면 2, 3위 사진도 보여준다.
                 src={snackId === snack.snackId ? snack.imageUrl : undefined}
                 alt=""
