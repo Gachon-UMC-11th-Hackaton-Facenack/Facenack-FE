@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { tokenStorage } from '../api/client'
 import type { Generation } from '../api/generation'
 import bronzeCrown from '../assets/crown/bronze.webp'
 import goldCrown from '../assets/crown/gold.webp'
@@ -31,6 +32,10 @@ export default function ResultPage() {
   // TODO: 레어 여부가 API 응답에 추가되면 교체한다. 지금은 개발 서버에서 ?rare로만 확인한다.
   const isRare = import.meta.env.DEV && searchParams.has('rare')
 
+  // 로그아웃한 뒤 뒤로 가기로 돌아와도 결과 사진이 보이지 않게 한다.
+  if (!tokenStorage.get() && (state || !import.meta.env.DEV)) {
+    return <Navigate to="/login" replace />
+  }
   if (!generation) return <Navigate to="/face" replace />
 
   const title = `${generation.snack.name}상`
