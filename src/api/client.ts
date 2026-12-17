@@ -36,7 +36,8 @@ export async function request<T>(path: `/api/${string}`, init: RequestInit = {})
   const body: ApiResponse<T> | null = await response.json().catch(() => null)
 
   if (!response.ok || !body?.isSuccess) {
-    if (response.status === 401) tokenStorage.clear()
+    // 늦게 도착한 이전 요청의 401이 새로 로그인한 토큰을 지우지 않게 한다.
+    if (response.status === 401 && tokenStorage.get() === token) tokenStorage.clear()
     throw new ApiError(response.status, body?.code, body?.message)
   }
   return body.data

@@ -32,9 +32,9 @@ export function useMember() {
     }
   }, [navigate])
 
-  const logout = async () => {
-    // 서버 요청이 실패해도 이 브라우저에서는 로그아웃한다.
-    await requestLogout().catch(() => {})
+  const logout = () => {
+    // 서버 응답을 기다리지 않고 이 브라우저에서 바로 로그아웃한다.
+    requestLogout().catch(() => {})
     tokenStorage.clear()
     navigate('/login', { replace: true })
   }
