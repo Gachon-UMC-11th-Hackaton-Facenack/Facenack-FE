@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+/* spacing(1 = 4px)과 radius(xs~2xl)는 디자인 시스템과 Tailwind 기본값이 같아 따로 등록하지 않는다. */
+@theme {
+  /* 디자인 시스템에 없는 Tailwind 기본 색상은 쓰지 않는다. */
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  --color-primary-100: #eefae4;
+  --color-primary-200: #cdf3b5;
+  --color-primary-300: #a0d488;
+  --color-primary-400: #7db765;
+  --color-primary-500: #4c9e55;
+  --color-primary-600: #2e8545;
+  --color-primary-700: #1f6a34;
+  --color-primary-800: #175228;
+  --color-primary-900: #0f3a1c;
+
+  --color-red-100: #ffe8e6;
+  --color-red-500: #cf3b40;
+  --color-red-600: #b5323a;
+  --color-red-700: #98252d;
+  --color-yellow-100: #fff3c9;
+  --color-yellow-300: #ffe590;
+  --color-pink-100: #ffedeb;
+  --color-pink-300: #ffcfcb;
+  --color-gold: #ffbe3d;
+  --color-silver: #c3cbc5;
+  --color-bronze: #dea070;
+
+  --color-neutral-100: #f6f8f4;
+  --color-neutral-200: #e8ece4;
+  --color-neutral-300: #d5dbd0;
+  --color-neutral-400: #b3b5b2;
+  --color-neutral-600: #7a6e69;
+  --color-neutral-700: #6b4f49;
+  --color-neutral-800: #55302c;
+  --color-neutral-900: #3d1512;
+
+  --font-sans: 'Jua', sans-serif;
+
+  --text-display: 40px;
+  --text-display--line-height: 48px;
+  --text-title-l: 30px;
+  --text-title-l--line-height: 36px;
+  --text-title-m: 24px;
+  --text-title-m--line-height: 32px;
+  --text-heading: 18px;
+  --text-heading--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+}
+
+@layer base {
+  body {
+    @apply text-body text-neutral-900;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

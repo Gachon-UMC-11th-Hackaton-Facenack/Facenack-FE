@@ -38,6 +38,16 @@ UMC 11기 해커톤 B팀 Frontend 레포지토리입니다.
 | Library | React |
 | Language | TypeScript |
 | Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| Package Manager | pnpm |
+
+## 🚀 실행 방법
+
+```bash
+pnpm install
+pnpm dev
+```
 
 ## 🤝 협업 규칙
 
