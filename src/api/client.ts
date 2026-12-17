@@ -1,0 +1,44 @@
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
+const TOKEN_KEY = 'accessToken'
+
+/** 탭을 닫으면 지워지도록 sessionStorage에 둔다. 토큰은 로그로 남기거나 URL에 넣지 않는다. */
+export const tokenStorage = {
+  get: () => sessionStorage.getItem(TOKEN_KEY),
+  set: (token: string) => sessionStorage.setItem(TOKEN_KEY, token),
+  clear: () => sessionStorage.removeItem(TOKEN_KEY),
+}
+
+interface ApiResponse<T> {
+  isSuccess: boolean
+  code: string
+  message: string
+  data: T
+}
+
+export class ApiError extends Error {
+  status: number
+  code?: string
+
+  constructor(status: number, code?: string, message = '요청에 실패했습니다.') {
+    super(message)
+    this.status = status
+    this.code = code
+  }
+}
+
+/** 공통 응답에서 data만 꺼내 반환하고, 실패하면 ApiError를 던진다. */
+export async function request<T>(path: `/api/${string}`, init: RequestInit = {}): Promise<T> {
+  const token = tokenStorage.get()
+  const headers = new Headers(init.headers)
+  if (token) headers.set('Authorization', `Bearer ${token}`)
+
+  const response = await fetch(BASE_URL + path, { ...init, headers })
+  const body: ApiResponse<T> | null = await response.json().catch(() => null)
+
+  if (!response.ok || !body?.isSuccess) {
+    // 늦게 도착한 이전 요청의 401이 새로 로그인한 토큰을 지우지 않게 한다.
+    if (response.status === 401 && tokenStorage.get() === token) tokenStorage.clear()
+    throw new ApiError(response.status, body?.code, body?.message)
+  }
+  return body.data
+}

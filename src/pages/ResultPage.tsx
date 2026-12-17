@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { tokenStorage } from '../api/client'
+import type { Generation } from '../api/generation'
 import bronzeCrown from '../assets/crown/bronze.webp'
 import goldCrown from '../assets/crown/gold.webp'
 import silverCrown from '../assets/crown/silver.webp'
@@ -10,36 +12,57 @@ import Header from '../components/Header'
 import Mascot from '../components/Mascot'
 import StoreBackground from '../components/StoreBackground'
 import Toast from '../components/Toast'
-import { mockResult } from '../mocks/result'
+import { useMember } from '../hooks/useMember'
+import { mockGeneration } from '../mocks/generation'
 
-type Result = typeof mockResult
+/** 촬영 화면에서 navigate('/face/result', { state })로 넘긴다. */
+export interface ResultPageState {
+  generation: Generation
+  /** 촬영한 사진의 object URL. 서버에 저장하지 않으므로 새로고침하면 사라진다. */
+  facePhotoUrl?: string
+}
 
 export default function ResultPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  // TODO: 결과 API로 교체한다. ?rare는 레어 화면 확인용이다.
-  const result: Result = { ...mockResult, isRare: searchParams.has('rare') }
+  const { nickname, logout } = useMember()
   const [isPosted, setIsPosted] = useState(false)
+  const state = useLocation().state as ResultPageState | null
+  const generation = state?.generation ?? (import.meta.env.DEV ? mockGeneration : null)
+  // TODO: 레어 여부가 API 응답에 추가되면 교체한다. 지금은 개발 서버에서 ?rare로만 확인한다.
+  const isRare = import.meta.env.DEV && searchParams.has('rare')
+
+  // 로그아웃한 뒤 뒤로 가기로 돌아와도 결과 사진이 보이지 않게 한다.
+  if (!tokenStorage.get() && (state || !import.meta.env.DEV)) {
+    return <Navigate to="/login" replace />
+  }
+  if (!generation) return <Navigate to="/face" replace />
+
+  const title = `${generation.snack.name}상`
 
   return (
     <>
-      {/* TODO: 로그인 기능이 생기면 로그아웃을 연결한다. */}
-      <Header nickname={result.nickname} onLogout={() => {}} />
+      <Header nickname={nickname} onLogout={logout} />
       <StoreBackground variant="plain">
         <div className="min-h-[calc(100vh-80px)] pt-12 pb-20">
           <main className="mx-auto flex w-[1280px] gap-10 rounded-xl border border-primary-200 bg-white p-[31px]">
-            <PhotoPanel result={result} />
+            <PhotoPanel
+              title={title}
+              snack={generation.snack}
+              facePhotoUrl={state?.facePhotoUrl}
+              compositeUrl={generation.resultImageUrl}
+            />
             <div className="flex grow flex-col gap-[22px]">
               <div className="flex flex-col items-start gap-1">
-                {result.isRare && <Badge variant="rare">레어</Badge>}
-                <p className="text-neutral-600">{result.nickname} 님은</p>
-                <h1 className="text-display">{result.title}</h1>
+                {isRare && <Badge variant="rare">레어</Badge>}
+                <p className="min-h-6 text-neutral-600">{nickname && `${nickname} 님은`}</p>
+                <h1 className="text-display">{title}</h1>
               </div>
-              <Ranking ranking={result.ranking} />
+              <Ranking rankings={generation.rankings} snack={generation.snack} />
               <section>
                 <h2 className="text-heading">이 과자가 뽑힌 이유</h2>
                 <ul className="mt-3 grid grid-cols-3 gap-2.5">
-                  {result.reasons.map(({ title, description }) => (
+                  {generation.reasons.map(({ title, description }) => (
                     <li key={title} className="rounded-xl bg-neutral-100 px-5 py-[18px]">
                       <h3>{title}</h3>
                       <p className="mt-1.5 text-caption whitespace-pre-line text-neutral-600">
@@ -49,7 +72,7 @@ export default function ResultPage() {
                   ))}
                 </ul>
               </section>
-              <TasteComment comments={result.comments} isRare={result.isRare} />
+              <TasteComment messages={generation.messages} isRare={isRare} />
               <div className="grid grid-cols-2 gap-3">
                 {isPosted ? (
                   <Button onClick={() => navigate('/community')}>커뮤니티에서 보기</Button>
@@ -70,14 +93,25 @@ export default function ResultPage() {
 }
 
 interface PhotoProps {
-  src: string | null
+  src?: string
   alt: string
   className: string
 }
 
-/** 사진이 없으면 같은 크기의 회색 칸을 보여준다. */
+/** 사진이 없거나 불러오지 못하면 같은 크기의 회색 칸을 보여준다. */
 function Photo({ src, alt, className }: PhotoProps) {
-  if (src) return <CompositePhoto src={src} alt={alt} className={className} />
+  const [failedSrc, setFailedSrc] = useState<string>()
+
+  if (src && src !== failedSrc) {
+    return (
+      <CompositePhoto
+        src={src}
+        alt={alt}
+        className={className}
+        onError={() => setFailedSrc(src)}
+      />
+    )
+  }
 
   return (
     <div
@@ -88,20 +122,26 @@ function Photo({ src, alt, className }: PhotoProps) {
   )
 }
 
-function PhotoPanel({ result }: { result: Result }) {
+interface PhotoPanelProps {
+  title: string
+  snack: Generation['snack']
+  facePhotoUrl?: string
+  compositeUrl: string
+}
+
+function PhotoPanel({ title, snack, facePhotoUrl, compositeUrl }: PhotoPanelProps) {
   const [isSaveFailed, setIsSaveFailed] = useState(false)
 
   const saveImage = async () => {
-    if (!result.compositeUrl) return
     setIsSaveFailed(false)
     try {
-      const response = await fetch(result.compositeUrl)
+      const response = await fetch(compositeUrl)
       if (!response.ok) throw new Error(`이미지 요청 실패: ${response.status}`)
       const blob = await response.blob()
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = `${result.title}.${blob.type.split('/')[1]}`
+      link.download = `${title}.${blob.type.split('/')[1]}`
       link.click()
       URL.revokeObjectURL(url)
     } catch {
@@ -121,15 +161,15 @@ function PhotoPanel({ result }: { result: Result }) {
             내 얼굴
           </figcaption>
           <div className="size-[188px] rounded-xl bg-white p-1.5">
-            <Photo src={result.facePhotoUrl} alt="촬영한 내 사진" className="size-full rounded-lg" />
+            <Photo src={facePhotoUrl} alt="촬영한 내 사진" className="size-full rounded-lg" />
           </div>
         </figure>
         <figure className="flex flex-col items-center gap-3">
           <figcaption className="rounded-lg bg-white px-[22px] py-2.5">실제 과자</figcaption>
           <div className="size-[188px] rounded-xl bg-white p-1.5">
             <Photo
-              src={result.ranking[0].imageUrl}
-              alt={result.ranking[0].name}
+              src={snack.imageUrl}
+              alt={snack.name}
               className="size-full rounded-lg"
             />
           </div>
@@ -153,20 +193,20 @@ function PhotoPanel({ result }: { result: Result }) {
 
       <div className="relative h-[420px]">
         <Photo
-          src={result.compositeUrl}
-          alt={`${result.nickname} 님의 ${result.title} 합성 사진`}
+          src={compositeUrl}
+          alt={`${title} 합성 사진`}
           className="size-[376px] rounded-2xl"
         />
         <span className="absolute top-0 left-0 size-[376px] rounded-2xl border-10 border-white" />
         <p className="absolute bottom-[18px] left-1/2 -translate-x-1/2 rounded-lg bg-white px-10 py-3.5 text-title-l whitespace-nowrap">
-          {result.title}
+          {title}
         </p>
       </div>
 
       <button
         type="button"
         onClick={saveImage}
-        disabled={!result.compositeUrl}
+        disabled={!compositeUrl}
         className="flex h-13 w-full items-center justify-center gap-2 rounded-lg bg-white text-primary-600 disabled:text-neutral-600"
       >
         <svg
@@ -201,18 +241,20 @@ const RANK_STYLES = [
   { crown: bronzeCrown, card: 'order-3 bg-pink-100' },
 ]
 
-function Ranking({ ranking }: { ranking: Result['ranking'] }) {
+function Ranking({ rankings, snack }: Pick<Generation, 'rankings' | 'snack'>) {
+  const topThree = rankings.toSorted((a, b) => a.rank - b.rank).slice(0, 3)
+
   return (
     <section className="rounded-xl border-2 border-primary-200 p-5">
       <h2 className="text-heading">닮은 과자 순위</h2>
       <ol className="mt-[30px] flex items-end gap-3">
-        {ranking.map(({ name, imageUrl, percent }, index) => {
+        {topThree.map(({ snackId, name, similarity }, index) => {
           const { crown, card } = RANK_STYLES[index]
           const isFirst = index === 0
 
           return (
             <li
-              key={name}
+              key={snackId}
               className={`relative flex flex-1 flex-col items-center rounded-lg pt-[30px] pb-4 ${card}`}
             >
               <span className="absolute top-3 left-4">{index + 1}위</span>
@@ -222,7 +264,8 @@ function Ranking({ ranking }: { ranking: Result['ranking'] }) {
                 className={`absolute ${isFirst ? '-top-[46px] size-18' : '-top-[38px] size-16'}`}
               />
               <Photo
-                src={imageUrl}
+                // TODO: rankings에 이미지 주소가 추가되면 2, 3위 사진도 보여준다.
+                src={snackId === snack.snackId ? snack.imageUrl : undefined}
                 alt=""
                 className={`rounded-lg ${isFirst ? 'size-28' : 'size-22'}`}
               />
@@ -230,7 +273,7 @@ function Ranking({ ranking }: { ranking: Result['ranking'] }) {
               <span
                 className={`rounded-sm px-4 py-1 ${isFirst ? 'bg-primary-500 text-white' : 'bg-white'}`}
               >
-                {percent}%
+                {similarity}%
               </span>
             </li>
           )
@@ -246,12 +289,12 @@ const TASTES = [
 ] as const
 
 interface TasteCommentProps {
-  comments: Result['comments']
+  messages: Generation['messages']
   isRare: boolean
 }
 
-function TasteComment({ comments, isRare }: TasteCommentProps) {
-  const [taste, setTaste] = useState<keyof typeof comments>('mild')
+function TasteComment({ messages, isRare }: TasteCommentProps) {
+  const [taste, setTaste] = useState<keyof typeof messages>('mild')
   const isMild = taste === 'mild'
 
   return (
@@ -285,7 +328,7 @@ function TasteComment({ comments, isRare }: TasteCommentProps) {
           })}
         </div>
         <span className={`h-12 w-px shrink-0 ${isMild ? 'bg-primary-300' : 'bg-red-500'}`} />
-        <p aria-live="polite">{comments[taste]}</p>
+        <p aria-live="polite">{messages[taste]}</p>
       </div>
     </div>
   )

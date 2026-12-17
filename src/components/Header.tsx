@@ -3,7 +3,8 @@ import Logo from './Logo'
 import NavItem from './NavItem'
 
 interface HeaderProps {
-  nickname: string
+  /** 불러오는 중이면 비워 둔다. */
+  nickname?: string
   onLogout: () => void
 }
 
@@ -21,7 +22,7 @@ export default function Header({ nickname, onLogout }: HeaderProps) {
         </nav>
       </div>
       <div className="flex items-center gap-5">
-        <span>{nickname} 님</span>
+        {nickname && <span>{nickname} 님</span>}
         <button type="button" onClick={onLogout} className="text-neutral-600">
           로그아웃
         </button>
