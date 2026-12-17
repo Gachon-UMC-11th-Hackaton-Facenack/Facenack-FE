@@ -11,7 +11,7 @@ export default function Header({ nickname, onLogout }: HeaderProps) {
   return (
     <header className="flex h-20 items-center justify-between bg-white px-20 whitespace-nowrap">
       <div className="flex items-center gap-11">
-        <Link to="/">
+        <Link to="/" className="flex">
           <Logo />
         </Link>
         <nav aria-label="주요 메뉴" className="flex gap-1">
