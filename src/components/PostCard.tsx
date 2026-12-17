@@ -41,7 +41,7 @@ export default function PostCard({
         <CompositePhoto
           src={imageUrl}
           alt={`${nickname} 님의 ${title} 합성 사진`}
-          className={featured ? 'h-0 w-full grow rounded-lg' : 'aspect-square w-full'}
+          className={featured ? 'h-0 min-h-[564px] w-full grow rounded-lg' : 'aspect-square w-full'}
         />
         {featured && (
           <span className="absolute top-[34px] left-[34px]">

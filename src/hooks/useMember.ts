@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { ApiError, tokenStorage } from '../api/client'
+import { ApiError, TOKEN_CLEARED, tokenStorage } from '../api/client'
 import { getMe, logout as requestLogout, type Member } from '../api/member'
 
 type Profile = Pick<Member, 'memberId' | 'nickname'>
@@ -16,8 +16,17 @@ export function useMember({ required = true } = {}) {
     import.meta.env.DEV && !tokenStorage.get() ? { memberId: 1, nickname: '바삭한하루' } : undefined,
   )
 
-  // 만료된 토큰이 지워지면 비로그인 화면으로 다시 그린다.
+  // 어느 요청에서든 만료된 토큰이 지워지면 비로그인 화면으로 다시 그린다.
   const [, setIsExpired] = useState(false)
+
+  useEffect(() => {
+    const forget = () => {
+      setMember(undefined)
+      setIsExpired(true)
+    }
+    window.addEventListener(TOKEN_CLEARED, forget)
+    return () => window.removeEventListener(TOKEN_CLEARED, forget)
+  }, [])
 
   useEffect(() => {
     if (!tokenStorage.get()) {
@@ -31,9 +40,9 @@ export function useMember({ required = true } = {}) {
         if (!ignore) setMember(me)
       })
       .catch((error) => {
-        if (ignore || !(error instanceof ApiError && error.status === 401)) return
-        if (required) navigate('/login', { replace: true })
-        else setIsExpired(true)
+        if (required && !ignore && error instanceof ApiError && error.status === 401) {
+          navigate('/login', { replace: true })
+        }
       })
     return () => {
       ignore = true
