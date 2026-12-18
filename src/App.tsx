@@ -8,11 +8,11 @@ import ResultPage from "./pages/ResultPage";
 import LoginPage from "./pages/LoginPage";
 
 export default function App() {
-  // 주소가 바뀌면 오류 화면에서 벗어나도록 key로 경계를 새로 만든다.
-  const { pathname } = useLocation();
+  // 이동할 때마다(같은 주소로 다시 이동해도) 오류 화면에서 벗어나도록 key로 경계를 새로 만든다.
+  const { key } = useLocation();
 
   return (
-    <ErrorBoundary key={pathname}>
+    <ErrorBoundary key={key}>
       <Routes>
         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
