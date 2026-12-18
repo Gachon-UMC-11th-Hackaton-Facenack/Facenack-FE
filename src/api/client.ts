@@ -1,11 +1,16 @@
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
 const TOKEN_KEY = 'accessToken'
+/** 토큰이 지워지면 window에 발생하는 이벤트 */
+export const TOKEN_CLEARED = 'token-cleared'
 
 /** 탭을 닫으면 지워지도록 sessionStorage에 둔다. 토큰은 로그로 남기거나 URL에 넣지 않는다. */
 export const tokenStorage = {
   get: () => sessionStorage.getItem(TOKEN_KEY),
   set: (token: string) => sessionStorage.setItem(TOKEN_KEY, token),
-  clear: () => sessionStorage.removeItem(TOKEN_KEY),
+  clear: () => {
+    sessionStorage.removeItem(TOKEN_KEY)
+    window.dispatchEvent(new Event(TOKEN_CLEARED))
+  },
 }
 
 interface ApiResponse<T> {

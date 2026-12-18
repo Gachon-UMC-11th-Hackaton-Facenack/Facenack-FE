@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router";
+import CommunityPage from "./pages/CommunityPage";
 import ComponentsPage from "./pages/ComponentsPage";
 import ResultPage from "./pages/ResultPage";
 import LoginPage from "./pages/LoginPage";
@@ -10,6 +11,7 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
 
       <Route path="/face/result" element={<ResultPage />} />
+      <Route path="/community" element={<CommunityPage />} />
 
       <Route path="*" element={<ComponentsPage />} />
     </Routes>
