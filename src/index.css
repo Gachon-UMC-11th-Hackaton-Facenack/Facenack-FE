@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* spacing(1 = 4px)과 radius(xs~2xl)는 디자인 시스템과 Tailwind 기본값이 같아 따로 등록하지 않는다. */
 @theme {
@@ -37,7 +37,7 @@
   --color-neutral-800: #55302c;
   --color-neutral-900: #3d1512;
 
-  --font-sans: 'Jua', sans-serif;
+  --font-sans: "Jua", sans-serif;
 
   --text-display: 40px;
   --text-display--line-height: 48px;
@@ -61,4 +61,62 @@
   button:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* 약관 모달: dialog 자체는 스크롤하지 않는다. */
+.terms-dialog {
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* 본문 영역의 둥근 모서리 유지 */
+.terms-scroll-frame {
+  height: 480px;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f6f8f4;
+}
+
+/* 실제 스크롤이 발생하는 유일한 영역 */
+.terms-scrollbar {
+  width: 100%;
+  height: 480px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a0d488 #f6f8f4;
+}
+
+/* 스크롤바 너비 */
+.terms-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* 기본 위아래 화살표 제거 */
+.terms-scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 스크롤바 트랙 */
+.terms-scrollbar::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: #f6f8f4;
+}
+
+/* 연두색 스크롤 막대 */
+.terms-scrollbar::-webkit-scrollbar-thumb {
+  min-height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #a0d488;
+}
+
+.terms-scrollbar::-webkit-scrollbar-corner {
+  background: #f6f8f4;
 }
