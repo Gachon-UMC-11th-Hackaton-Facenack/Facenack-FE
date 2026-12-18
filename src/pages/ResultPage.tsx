@@ -34,8 +34,8 @@ export default function ResultPage() {
   const [isPostModalOpen, setIsPostModalOpen] = useState(false)
   const state = useLocation().state as ResultPageState | null
   const generation = state?.generation ?? (import.meta.env.DEV ? mockGeneration : null)
-  // TODO: 레어 여부가 API 응답에 추가되면 교체한다. 지금은 개발 서버에서 ?rare로만 확인한다.
-  const isRare = import.meta.env.DEV && searchParams.has('rare')
+  // 개발 서버에서는 ?rare로도 레어 화면을 확인할 수 있다.
+  const isRare = generation?.snack.snackGrade === 'RARE' || (import.meta.env.DEV && searchParams.has('rare'))
 
   // 로그아웃한 뒤 뒤로 가기로 돌아와도 결과 사진이 보이지 않게 한다.
   if (!tokenStorage.get() && (state || !import.meta.env.DEV)) {
