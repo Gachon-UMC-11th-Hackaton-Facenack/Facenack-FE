@@ -31,14 +31,21 @@ export class ApiError extends Error {
   }
 }
 
-/** 공통 응답에서 data만 꺼내 반환하고, 실패하면 ApiError를 던진다. */
-export async function request<T>(path: `/api/${string}`, init: RequestInit = {}): Promise<T> {
+/**
+ * 공통 응답에서 data만 꺼내 반환하고, 실패하면 ApiError를 던진다.
+ * timeoutMs를 넘기지 않으면 15초 뒤 실패로 처리한다. 과자상 생성처럼 오래 걸리는 요청만 늘려서 쓴다. (예: 120_000)
+ */
+export async function request<T>(
+  path: `/api/${string}`,
+  init: RequestInit = {},
+  timeoutMs = 15_000,
+): Promise<T> {
   const token = tokenStorage.get()
   const headers = new Headers(init.headers)
   if (token) headers.set('Authorization', `Bearer ${token}`)
 
-  // 응답이 오지 않아도 화면이 멈춰 있지 않도록 120초 뒤 실패로 처리한다.
-  const response = await fetch(BASE_URL + path, { signal: AbortSignal.timeout(120_000), ...init, headers })
+  // 응답이 오지 않아도 화면이 멈춰 있지 않도록 제한 시간이 지나면 실패로 처리한다.
+  const response = await fetch(BASE_URL + path, { signal: AbortSignal.timeout(timeoutMs), ...init, headers })
   const body: ApiResponse<T> | null = await response.json().catch(() => null)
 
   if (!response.ok || !body?.isSuccess) {
