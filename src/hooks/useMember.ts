@@ -35,9 +35,11 @@ export function useMember({ required = true } = {}) {
     }
 
     let ignore = false
+    const token = tokenStorage.get()
     getMe()
       .then((me) => {
-        if (!ignore) setMember(me)
+        // 응답을 기다리는 사이 토큰이 만료·교체됐다면 버린다.
+        if (!ignore && tokenStorage.get() === token) setMember(me)
       })
       .catch((error) => {
         if (required && !ignore && error instanceof ApiError && error.status === 401) {
