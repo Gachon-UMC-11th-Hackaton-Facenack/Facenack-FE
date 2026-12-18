@@ -1,5 +1,6 @@
 import { ApiError } from '../api/client'
 import type { Comment, Post } from '../api/post'
+import { mockSnackBook } from './snackBook'
 
 // 개발 서버에서 로그인 없이 화면을 확인하기 위한 예시다. 사진은 비워 둔다.
 const NICKNAMES = [
@@ -63,6 +64,7 @@ export function mockRequest(path: string, init?: RequestInit): unknown {
     reported.add(url.pathname)
     return { reportId: reported.size }
   }
+  if (type === 'me' && id === 'snacks') return { snacks: mockSnackBook() }
   if (type === 'me') {
     // /my-posts?empty 로 게시물 없음 화면을 확인한다.
     const isEmpty = new URLSearchParams(location.search).has('empty')
