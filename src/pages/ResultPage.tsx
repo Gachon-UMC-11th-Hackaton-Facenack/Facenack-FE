@@ -81,15 +81,15 @@ export default function ResultPage() {
               <TasteComment messages={generation.messages} isRare={isRare} />
               <div className="grid grid-cols-2 gap-3">
                 {isPosted ? (
-                  <Button className="rounded-3xl" onClick={() => navigate('/community')}>
+                  <Button className="rounded-3xl!" onClick={() => navigate('/community')}>
                     커뮤니티에서 보기
                   </Button>
                 ) : (
-                  <Button className="rounded-3xl" onClick={() => setIsPostModalOpen(true)}>
+                  <Button className="rounded-3xl!" onClick={() => setIsPostModalOpen(true)}>
                     커뮤니티에 올리기
                   </Button>
                 )}
-                <Button variant="secondary" className="rounded-3xl" onClick={() => navigate('/face')}>
+                <Button variant="secondary" className="rounded-3xl!" onClick={() => navigate('/face')}>
                   다시 찍기
                 </Button>
               </div>
