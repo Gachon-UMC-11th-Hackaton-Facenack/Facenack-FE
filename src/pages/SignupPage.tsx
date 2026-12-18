@@ -141,7 +141,12 @@ export default function SignupPage() {
         body: JSON.stringify({
           loginId: form.loginId,
           password: form.password,
+          passwordConfirm: form.passwordConfirm,
           nickname: form.nickname,
+          ageOver14: agreements.age,
+          termsAgreed: agreements.service,
+          privacyAgreed: agreements.privacy,
+          facePhotoAgreed: agreements.face,
         }),
       });
       // TODO: 회원가입 응답에 accessToken이 포함되면 tokenStorage에 저장해 자동 로그인 처리.
