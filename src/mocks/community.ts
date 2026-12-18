@@ -10,7 +10,8 @@ const LIKES = [128, 117, 96, 88, 73, 65, 52, 41, 38, 30, 22, 11]
 
 const posts: Post[] = NICKNAMES.map((nickname, index) => ({
   postId: index + 1,
-  writer: { memberId: index + 1, nickname },
+  // 앞의 3개는 개발 회원(memberId 1)이 올린 게시물이다.
+  writer: index < 3 ? { memberId: 1, nickname: '바삭한하루' } : { memberId: index + 1, nickname },
   snack: { snackId: 3, name: '초코버섯' },
   resultImageUrl: '',
   likeCount: LIKES[index],
@@ -61,6 +62,12 @@ export function mockRequest(path: string, init?: RequestInit): unknown {
     if (reported.has(url.pathname)) throw new ApiError(409, 'REPORT409')
     reported.add(url.pathname)
     return { reportId: reported.size }
+  }
+  if (type === 'me') {
+    // /my-posts?empty 로 게시물 없음 화면을 확인한다.
+    const isEmpty = new URLSearchParams(location.search).has('empty')
+    const mine = isEmpty ? [] : posts.filter((post) => post.writer.memberId === 1)
+    return { content: mine }
   }
   if (type === 'comments') {
     for (const list of commentsByPost.values()) {
