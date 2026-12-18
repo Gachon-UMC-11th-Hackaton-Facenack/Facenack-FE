@@ -62,6 +62,11 @@ export function mockRequest(path: string, init?: RequestInit): unknown {
     reported.add(url.pathname)
     return { reportId: reported.size }
   }
+  if (type === 'me') {
+    // /my-posts?empty 로 게시물 없음 화면을 확인한다. 앞의 3개를 내 게시물로 본다.
+    const mine = new URLSearchParams(location.search).has('empty') ? [] : posts.slice(0, 3)
+    return { content: mine }
+  }
   if (type === 'comments') {
     for (const list of commentsByPost.values()) {
       const at = list.findIndex((comment) => comment.commentId === Number(id))

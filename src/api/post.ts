@@ -67,6 +67,11 @@ const json = (body: unknown): RequestInit => ({
 
 export const getPost = (postId: number) => readPublic<PostDetail>(`/api/posts/${postId}`)
 
+/** 로그인한 회원이 올린 게시물. 작성자 정보는 없다. */
+export type MyPost = Omit<Post, 'writer' | 'liked'>
+
+export const getMyPosts = () => send<{ content: MyPost[] }>('/api/me/posts')
+
 export const deletePost = (postId: number) =>
   send<null>(`/api/posts/${postId}`, { method: 'DELETE' })
 
