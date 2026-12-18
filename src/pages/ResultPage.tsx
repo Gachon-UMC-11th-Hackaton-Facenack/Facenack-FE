@@ -3,9 +3,11 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 import { tokenStorage } from '../api/client'
 import type { Generation } from '../api/generation'
 import { createPost } from '../api/post'
-import bronzeCrown from '../assets/crown/bronze.webp'
-import goldCrown from '../assets/crown/gold.webp'
-import silverCrown from '../assets/crown/silver.webp'
+import bronzeCrown from '../assets/crown/bronze.svg'
+import goldCrown from '../assets/crown/gold.svg'
+import silverCrown from '../assets/crown/silver.svg'
+import rareRays from '../assets/rare/rays.svg'
+import rareSparkles from '../assets/rare/sparkles.svg'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
 import CompositePhoto from '../components/CompositePhoto'
@@ -48,11 +50,12 @@ export default function ResultPage() {
       <Header nickname={nickname} onLogout={logout} />
       <StoreBackground variant="plain">
         <div className="min-h-[calc(100vh-80px)] pt-12 pb-20">
-          <main className="mx-auto flex w-[1280px] gap-10 rounded-xl border border-primary-200 bg-white p-[31px]">
+          <main className={`mx-auto flex w-[1280px] gap-10 rounded-[20px] border bg-white p-[31px] ${isRare ? 'border-gold' : 'border-primary-200'}`}>
             <PhotoPanel
               title={title}
               snack={generation.snack}
               facePhotoUrl={state?.facePhotoUrl}
+              isRare={isRare}
               compositeUrl={generation.resultImageUrl}
             />
             <div className="flex grow flex-col gap-[22px]">
@@ -61,12 +64,12 @@ export default function ResultPage() {
                 <p className="min-h-6 text-neutral-600">{nickname && `${nickname} 님은`}</p>
                 <h1 className="text-display">{title}</h1>
               </div>
-              <Ranking rankings={generation.rankings} snack={generation.snack} />
+              <Ranking rankings={generation.rankings} snack={generation.snack} isRare={isRare} />
               <section>
                 <h2 className="text-heading">이 과자가 뽑힌 이유</h2>
                 <ul className="mt-3 grid grid-cols-3 gap-2.5">
                   {generation.reasons.map(({ title, description }) => (
-                    <li key={title} className="rounded-xl bg-neutral-100 px-5 py-[18px]">
+                    <li key={title} className="rounded-[20px] bg-neutral-100 px-5 py-[18px]">
                       <h3>{title}</h3>
                       <p className="mt-1.5 text-caption whitespace-pre-line text-neutral-600">
                         {description}
@@ -78,11 +81,15 @@ export default function ResultPage() {
               <TasteComment messages={generation.messages} isRare={isRare} />
               <div className="grid grid-cols-2 gap-3">
                 {isPosted ? (
-                  <Button onClick={() => navigate('/community')}>커뮤니티에서 보기</Button>
+                  <Button className="rounded-3xl" onClick={() => navigate('/community')}>
+                    커뮤니티에서 보기
+                  </Button>
                 ) : (
-                  <Button onClick={() => setIsPostModalOpen(true)}>커뮤니티에 올리기</Button>
+                  <Button className="rounded-3xl" onClick={() => setIsPostModalOpen(true)}>
+                    커뮤니티에 올리기
+                  </Button>
                 )}
-                <Button variant="secondary" onClick={() => navigate('/face')}>
+                <Button variant="secondary" className="rounded-3xl" onClick={() => navigate('/face')}>
                   다시 찍기
                 </Button>
               </div>
@@ -112,9 +119,11 @@ interface PhotoPanelProps {
   snack: Generation['snack']
   facePhotoUrl?: string
   compositeUrl: string
+  /** 레어 과자면 햇살 배경과 금색 장식을 보여준다. */
+  isRare: boolean
 }
 
-function PhotoPanel({ title, snack, facePhotoUrl, compositeUrl }: PhotoPanelProps) {
+function PhotoPanel({ title, snack, facePhotoUrl, compositeUrl, isRare }: PhotoPanelProps) {
   const [isSaveFailed, setIsSaveFailed] = useState(false)
 
   const saveImage = async () => {
@@ -138,28 +147,29 @@ function PhotoPanel({ title, snack, facePhotoUrl, compositeUrl }: PhotoPanelProp
   return (
     <section
       aria-label="합성 결과 사진"
-      className="flex w-[460px] shrink-0 flex-col items-center justify-between rounded-2xl bg-primary-100 p-7"
+      className={`flex w-[460px] shrink-0 flex-col items-center justify-between rounded-3xl p-7 ${isRare ? 'bg-yellow-100 bg-cover bg-center' : 'bg-primary-100'}`}
+      style={isRare ? { backgroundImage: `url("${rareRays}")` } : undefined}
     >
       <div className="relative grid w-full grid-cols-2 gap-7">
         <figure className="flex flex-col items-center gap-3">
-          <figcaption className="rounded-lg bg-primary-500 px-[22px] py-2.5 text-white">
+          <figcaption className="rounded-2xl bg-primary-500 px-[22px] py-2.5 text-white">
             내 얼굴
           </figcaption>
-          <div className="size-[188px] rounded-xl bg-white p-1.5">
+          <div className="size-[188px] rounded-[20px] bg-white p-1.5">
             <CompositePhoto
               src={facePhotoUrl}
               alt="촬영한 내 사진"
-              className="size-full rounded-lg"
+              className="size-full rounded-2xl"
             />
           </div>
         </figure>
         <figure className="flex flex-col items-center gap-3">
-          <figcaption className="rounded-lg bg-white px-[22px] py-2.5">실제 과자</figcaption>
-          <div className="size-[188px] rounded-xl bg-white p-1.5">
+          <figcaption className="rounded-2xl bg-white px-[22px] py-2.5">실제 과자</figcaption>
+          <div className="size-[188px] rounded-[20px] bg-white p-1.5">
             <CompositePhoto
               src={snack.imageUrl}
               alt={snack.name}
-              className="size-full rounded-lg"
+              className="size-full rounded-2xl"
             />
           </div>
         </figure>
@@ -184,19 +194,32 @@ function PhotoPanel({ title, snack, facePhotoUrl, compositeUrl }: PhotoPanelProp
         <CompositePhoto
           src={compositeUrl}
           alt={`${title} 합성 사진`}
-          className="size-[376px] rounded-2xl"
+          className="size-[376px] rounded-3xl"
         />
-        <span className="absolute top-0 left-0 size-[376px] rounded-2xl border-10 border-white" />
-        <p className="absolute bottom-[18px] left-1/2 -translate-x-1/2 rounded-lg bg-white px-10 py-3.5 text-title-l whitespace-nowrap">
+        <span
+          className={`absolute top-0 left-0 size-[376px] rounded-3xl border-10 ${isRare ? 'border-gold' : 'border-white'}`}
+        />
+        <p
+          className={`absolute bottom-[18px] left-1/2 -translate-x-1/2 rounded-[20px] px-10 py-3.5 text-title-l whitespace-nowrap ${isRare ? 'bg-gold' : 'bg-white'}`}
+        >
           {title}
         </p>
+        {isRare && (
+          <img
+            src={rareSparkles}
+            alt=""
+            width={424}
+            height={412}
+            className="pointer-events-none absolute -top-[23px] -left-[28px] max-w-none"
+          />
+        )}
       </div>
 
       <button
         type="button"
         onClick={saveImage}
         disabled={!compositeUrl}
-        className="flex h-13 w-full items-center justify-center gap-2 rounded-lg bg-white text-primary-600 disabled:text-neutral-600"
+        className="flex h-13 w-full items-center justify-center gap-2 rounded-3xl bg-white text-primary-600 disabled:text-neutral-600"
       >
         <svg
           aria-hidden="true"
@@ -230,11 +253,17 @@ const RANK_STYLES = [
   { crown: bronzeCrown, card: 'order-3 bg-pink-100' },
 ]
 
-function Ranking({ rankings, snack }: Pick<Generation, 'rankings' | 'snack'>) {
+function Ranking({
+  rankings,
+  snack,
+  isRare,
+}: Pick<Generation, 'rankings' | 'snack'> & { isRare: boolean }) {
   const topThree = rankings.toSorted((a, b) => a.rank - b.rank).slice(0, 3)
 
   return (
-    <section className="rounded-xl border-2 border-primary-200 p-5">
+    <section
+      className={`rounded-[20px] border-2 p-5 ${isRare ? 'border-yellow-300' : 'border-primary-200'}`}
+    >
       <h2 className="text-heading">닮은 과자 순위</h2>
       <ol className="mt-[30px] flex items-end gap-3">
         {topThree.map(({ snackId, name, similarity }, index) => {
@@ -244,23 +273,23 @@ function Ranking({ rankings, snack }: Pick<Generation, 'rankings' | 'snack'>) {
           return (
             <li
               key={snackId}
-              className={`relative flex flex-1 flex-col items-center rounded-lg pt-[30px] pb-4 ${card}`}
+              className={`relative flex flex-1 flex-col items-center rounded-2xl pt-[30px] pb-4 ${card}`}
             >
               <span className="absolute top-3 left-4">{index + 1}위</span>
               <img
                 src={crown}
                 alt=""
-                className={`absolute ${isFirst ? '-top-[46px] size-18' : '-top-[38px] size-16'}`}
+                className={`absolute ${isFirst ? '-top-[31px] w-[63px]' : '-top-[24px] w-14'}`}
               />
               <CompositePhoto
                 // TODO: rankings에 이미지 주소가 추가되면 2, 3위 사진도 보여준다.
                 src={snackId === snack.snackId ? snack.imageUrl : undefined}
                 alt=""
-                className={`rounded-lg ${isFirst ? 'size-28' : 'size-22'}`}
+                className={`rounded-2xl ${isFirst ? 'size-28' : 'size-22'}`}
               />
               <span className={`my-2 ${isFirst ? 'text-heading' : ''}`}>{name}</span>
               <span
-                className={`rounded-sm px-4 py-1 ${isFirst ? 'bg-primary-500 text-white' : 'bg-white'}`}
+                className={`rounded-lg px-4 py-1 ${isFirst ? 'bg-primary-500 text-white' : 'bg-white'}`}
               >
                 {similarity}%
               </span>
@@ -290,7 +319,7 @@ function TasteComment({ messages, isRare }: TasteCommentProps) {
     <div className="flex items-center gap-[18px]">
       <Mascot pose={isRare ? 'proud' : 'default'} size={112} />
       <div
-        className={`relative flex h-22 grow items-center gap-5 rounded-xl px-6 ${isMild ? 'bg-primary-100' : 'bg-pink-100'}`}
+        className={`relative flex h-22 grow items-center gap-5 rounded-[20px] px-6 ${isMild ? 'bg-primary-100' : 'bg-pink-100'}`}
       >
         <span
           aria-hidden="true"
@@ -309,7 +338,7 @@ function TasteComment({ messages, isRare }: TasteCommentProps) {
                 type="button"
                 aria-pressed={taste === value}
                 onClick={() => setTaste(value)}
-                className={`h-10 rounded-lg border px-[19px] ${taste === value ? selected : unselected}`}
+                className={`h-10 rounded-full border px-[19px] ${taste === value ? selected : unselected}`}
               >
                 {label}
               </button>

@@ -22,7 +22,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`h-12 rounded-lg border px-[23px] text-body ${VARIANTS[variant]} ${className}`}
+      className={`h-12 border px-[23px] text-body ${className.includes('rounded') ? '' : 'rounded-lg'} ${VARIANTS[variant]} ${className}`}
       {...props}
     />
   )

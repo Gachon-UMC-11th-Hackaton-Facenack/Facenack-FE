@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="3246 572 424 412" width="424" height="412" fill="none"><defs><path id="stroke0_93_4216" d="M3276 574C3277.87 592.667 3285.33 600.133 3304 602C3285.33 603.867 3277.87 611.333 3276 630C3274.13 611.333 3266.67 603.867 3248 602C3266.67 600.133 3274.13 592.667 3276 574Z"/><mask id="stroke1_93_4216" maskUnits="userSpaceOnUse" x="3245" y="571" width="62" height="62" fill="black">
+<rect fill="white" x="3245" y="571" width="62" height="62"/>
+<use xlink:href="#stroke0_93_4216"/>
+</mask><path id="stroke2_93_4216" d="M3645 608C3646.13 619.333 3650.67 623.867 3662 625C3650.67 626.133 3646.13 630.667 3645 642C3643.87 630.667 3639.33 626.133 3628 625C3639.33 623.867 3643.87 619.333 3645 608Z"/><mask id="stroke3_93_4216" maskUnits="userSpaceOnUse" x="3625" y="605" width="40" height="40" fill="black">
+<rect fill="white" x="3625" y="605" width="40" height="40"/>
+<use xlink:href="#stroke2_93_4216"/>
+</mask><path id="stroke4_93_4216" d="M3268 902C3269.07 912.667 3273.33 916.933 3284 918C3273.33 919.067 3269.07 923.333 3268 934C3266.93 923.333 3262.67 919.067 3252 918C3262.67 916.933 3266.93 912.667 3268 902Z"/><mask id="stroke5_93_4216" maskUnits="userSpaceOnUse" x="3249" y="899" width="38" height="38" fill="black">
+<rect fill="white" x="3249" y="899" width="38" height="38"/>
+<use xlink:href="#stroke4_93_4216"/>
+</mask><path id="stroke6_93_4216" d="M3642 930C3643.73 947.333 3650.67 954.267 3668 956C3650.67 957.733 3643.73 964.667 3642 982C3640.27 964.667 3633.33 957.733 3616 956C3633.33 954.267 3640.27 947.333 3642 930Z"/><mask id="stroke7_93_4216" maskUnits="userSpaceOnUse" x="3613" y="927" width="58" height="58" fill="black">
+<rect fill="white" x="3613" y="927" width="58" height="58"/>
+<use xlink:href="#stroke6_93_4216"/>
+</mask></defs><use xlink:href="#stroke0_93_4216" fill="#FFBE3D"/><mask id="stroke1_93_4216" maskUnits="userSpaceOnUse" x="3245" y="571" width="62" height="62" fill="black">
+<rect fill="white" x="3245" y="571" width="62" height="62"/>
+<use xlink:href="#stroke0_93_4216"/>
+</mask><path d="M3276 574C3277.87 592.667 3285.33 600.133 3304 602C3285.33 603.867 3277.87 611.333 3276 630C3274.13 611.333 3266.67 603.867 3248 602C3266.67 600.133 3274.13 592.667 3276 574Z" stroke-width="6" stroke-linejoin="round" stroke="white" mask="url(#stroke1_93_4216)"/><use xlink:href="#stroke2_93_4216" fill="#FFBE3D"/><mask id="stroke3_93_4216" maskUnits="userSpaceOnUse" x="3625" y="605" width="40" height="40" fill="black">
+<rect fill="white" x="3625" y="605" width="40" height="40"/>
+<use xlink:href="#stroke2_93_4216"/>
+</mask><path d="M3645 608C3646.13 619.333 3650.67 623.867 3662 625C3650.67 626.133 3646.13 630.667 3645 642C3643.87 630.667 3639.33 626.133 3628 625C3639.33 623.867 3643.87 619.333 3645 608Z" stroke-width="6" stroke-linejoin="round" stroke="white" mask="url(#stroke3_93_4216)"/><use xlink:href="#stroke4_93_4216" fill="#FFBE3D"/><mask id="stroke5_93_4216" maskUnits="userSpaceOnUse" x="3249" y="899" width="38" height="38" fill="black">
+<rect fill="white" x="3249" y="899" width="38" height="38"/>
+<use xlink:href="#stroke4_93_4216"/>
+</mask><path d="M3268 902C3269.07 912.667 3273.33 916.933 3284 918C3273.33 919.067 3269.07 923.333 3268 934C3266.93 923.333 3262.67 919.067 3252 918C3262.67 916.933 3266.93 912.667 3268 902Z" stroke-width="6" stroke-linejoin="round" stroke="white" mask="url(#stroke5_93_4216)"/><use xlink:href="#stroke6_93_4216" fill="#FFBE3D"/><mask id="stroke7_93_4216" maskUnits="userSpaceOnUse" x="3613" y="927" width="58" height="58" fill="black">
+<rect fill="white" x="3613" y="927" width="58" height="58"/>
+<use xlink:href="#stroke6_93_4216"/>
+</mask><path d="M3642 930C3643.73 947.333 3650.67 954.267 3668 956C3650.67 957.733 3643.73 964.667 3642 982C3640.27 964.667 3633.33 957.733 3616 956C3633.33 954.267 3640.27 947.333 3642 930Z" stroke-width="6" stroke-linejoin="round" stroke="white" mask="url(#stroke7_93_4216)"/></svg>
