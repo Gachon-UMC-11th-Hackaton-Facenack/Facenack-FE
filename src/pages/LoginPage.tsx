@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { ApiError, request, tokenStorage } from "../api/client";
 import Button from "../components/Button";
 import Input from "../components/Input";
@@ -51,7 +51,7 @@ export default function LoginPage() {
       const requestedPath =
         typeof state?.from === "string" ? state.from : state?.from?.pathname;
 
-      navigate(requestedPath || "/camera", { replace: true });
+      navigate(requestedPath || "/face", { replace: true });
     } catch (cause) {
       if (cause instanceof ApiError && [400, 401].includes(cause.status)) {
         setError("아이디 또는 비밀번호가 맞지 않아요.");
@@ -62,6 +62,9 @@ export default function LoginPage() {
       setIsSubmitting(false);
     }
   };
+
+  // 이미 로그인했다면 로그인 폼 대신 촬영 화면으로 보낸다.
+  if (tokenStorage.get()) return <Navigate to="/face" replace />;
 
   return (
     <main className="min-h-svh bg-white p-3 sm:p-5">

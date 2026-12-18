@@ -149,9 +149,9 @@ export default function SignupPage() {
           facePhotoAgreed: agreements.face,
         }),
       });
-      // TODO: 회원가입 응답에 accessToken이 포함되면 tokenStorage에 저장해 자동 로그인 처리.
-      // TODO: /03 카메라 안내 페이지가 추가되면 해당 라우트로 연결.
-      navigate("/03", { replace: true });
+      // 회원가입 응답에는 토큰이 없어서 로그인 화면으로 보낸다.
+      // TODO: 응답에 accessToken이 포함되면 tokenStorage에 저장하고 /face로 보낸다.
+      navigate("/login", { replace: true });
     } catch (cause) {
       setSubmitError(
         cause instanceof ApiError
