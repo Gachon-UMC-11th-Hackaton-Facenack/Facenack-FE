@@ -37,8 +37,8 @@ export async function request<T>(path: `/api/${string}`, init: RequestInit = {})
   const headers = new Headers(init.headers)
   if (token) headers.set('Authorization', `Bearer ${token}`)
 
-  // 응답이 오지 않아도 화면이 멈춰 있지 않도록 15초 뒤 실패로 처리한다.
-  const response = await fetch(BASE_URL + path, { signal: AbortSignal.timeout(15_000), ...init, headers })
+  // 응답이 오지 않아도 화면이 멈춰 있지 않도록 120초 뒤 실패로 처리한다.
+  const response = await fetch(BASE_URL + path, { signal: AbortSignal.timeout(120_000), ...init, headers })
   const body: ApiResponse<T> | null = await response.json().catch(() => null)
 
   if (!response.ok || !body?.isSuccess) {
