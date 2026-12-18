@@ -4,7 +4,7 @@ import type { Generation } from '../api/generation'
 // 저작권과 초상권 문제를 피하려고 사진은 비워 둔다. 비어 있으면 회색 칸으로 보인다.
 export const mockGeneration: Generation = {
   generationId: 0,
-  snack: { snackId: 3, name: '초코버섯', imageUrl: '' },
+  snack: { snackId: 3, name: '초코버섯', imageUrl: '', snackGrade: 'NORMAL' },
   rankings: [
     { rank: 1, snackId: 3, name: '초코버섯', similarity: 87 },
     { rank: 2, snackId: 7, name: '콘칩', similarity: 64 },

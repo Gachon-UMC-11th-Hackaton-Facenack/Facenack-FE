@@ -3,7 +3,7 @@ import Icon from './Icon'
 
 const VARIANTS = {
   rank: 'bg-yellow-300 text-neutral-900',
-  rare: 'bg-primary-500 text-white',
+  rare: 'bg-gold text-neutral-900',
 }
 
 interface BadgeProps {
