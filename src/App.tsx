@@ -1,6 +1,8 @@
 import { Route, Routes, useLocation } from "react-router";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ExceptionPage from "./pages/ExceptionPage";
+import CameraGuidePage from "./pages/CameraGuidePage";
+import CameraUnavailablePage from "./pages/CameraUnavailablePage";
 import CommunityPage from "./pages/CommunityPage";
 import ComponentsPage from "./pages/ComponentsPage";
 import PostDetailPage from "./pages/PostDetailPage";
@@ -24,6 +26,10 @@ export default function App() {
         {/* 회원가입 */}
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/02" element={<SignupPage />} />
+
+        {/* 03 카메라 켜기 안내 / 03-1 카메라를 쓸 수 없음 (04 촬영은 /face/capture, 아직 라우트 없음) */}
+        <Route path="/face" element={<CameraGuidePage />} />
+        <Route path="/face/camera-error" element={<CameraUnavailablePage />} />
 
         {/* 결과 */}
         <Route path="/face/result" element={<ResultPage />} />
