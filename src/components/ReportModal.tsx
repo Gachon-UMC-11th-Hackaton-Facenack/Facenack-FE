@@ -20,7 +20,7 @@ export default function ReportModal({ onSubmit, onClose }: ReportModalProps) {
   const [isPending, setIsPending] = useState(false)
 
   return (
-    <Modal labelledBy="report-modal-title" onClose={onClose} className="w-[520px]">
+    <Modal labelledBy="report-modal-title" onClose={onClose} locked={isPending} className="w-[520px]">
       <h2 id="report-modal-title" className="text-title-m">
         신고하는 이유를 골라 주세요
       </h2>
@@ -43,7 +43,7 @@ export default function ReportModal({ onSubmit, onClose }: ReportModalProps) {
         ))}
       </div>
       <div className="mt-[22px] grid grid-cols-2 gap-3">
-        <Button variant="secondary" onClick={onClose}>
+        <Button variant="secondary" disabled={isPending} onClick={onClose}>
           취소
         </Button>
         <Button

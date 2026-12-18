@@ -16,13 +16,18 @@ export default function ConfirmModal({ title, children, onConfirm, onClose }: Co
   const [status, setStatus] = useState<'idle' | 'pending' | 'failed'>('idle')
 
   return (
-    <Modal labelledBy="confirm-modal-title" onClose={onClose} className="w-[480px] text-center">
+    <Modal
+      labelledBy="confirm-modal-title"
+      onClose={onClose}
+      locked={status === 'pending'}
+      className="w-[480px] text-center"
+    >
       <h2 id="confirm-modal-title" className="text-title-m">
         {title}
       </h2>
       <p className="mt-3 whitespace-pre-line text-neutral-600">{children}</p>
       <div className="mt-6 grid grid-cols-2 gap-3">
-        <Button variant="secondary" onClick={onClose}>
+        <Button variant="secondary" disabled={status === 'pending'} onClick={onClose}>
           취소
         </Button>
         <Button

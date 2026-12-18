@@ -19,7 +19,7 @@ const posts: Post[] = NICKNAMES.map((nickname, index) => ({
   createdAt: new Date(Date.now() - ((index * 7) % 12) * 3_600_000).toISOString(),
 }))
 
-const comments: Comment[] = [
+const seedComments: Comment[] = [
   ['양파는못먹어', '앞머리가 진짜 초코 갓이네요.'],
   ['헤엄치는중', '보자마자 과자 사러 갑니다.'],
   ['우유한잔', '저도 초코 쪽인데 반가워요.'],
@@ -30,6 +30,12 @@ const comments: Comment[] = [
   isMine: false,
   createdAt: new Date(Date.now() - 600_000).toISOString(),
 }))
+// 게시물별 댓글. 처음 열 때 만든다. 2번 게시물은 댓글이 없는 상태로 시작한다.
+const commentsByPost = new Map<number, Comment[]>()
+const commentsOf = (postId: number) => {
+  if (!commentsByPost.has(postId)) commentsByPost.set(postId, postId === 2 ? [] : [...seedComments])
+  return commentsByPost.get(postId)!
+}
 const reported = new Set<string>()
 
 export function mockRequest(path: string, init?: RequestInit): unknown {
@@ -57,7 +63,10 @@ export function mockRequest(path: string, init?: RequestInit): unknown {
     return { reportId: reported.size }
   }
   if (type === 'comments') {
-    comments.splice(comments.findIndex((comment) => comment.commentId === Number(id)), 1)
+    for (const list of commentsByPost.values()) {
+      const at = list.findIndex((comment) => comment.commentId === Number(id))
+      if (at >= 0) list.splice(at, 1)
+    }
     return null
   }
 
@@ -72,10 +81,10 @@ export function mockRequest(path: string, init?: RequestInit): unknown {
     return { liked: post.liked, likeCount: post.likeCount }
   }
   if (child === 'comments') {
-    const list = post.postId === 2 ? [] : comments
+    const list = commentsOf(post.postId)
     if (method === 'GET') return { comments: [...list], totalCount: list.length }
     const commentId = Date.now()
-    comments.push({
+    list.push({
       commentId,
       nickname: '바삭한하루',
       content: JSON.parse(init?.body as string).content,

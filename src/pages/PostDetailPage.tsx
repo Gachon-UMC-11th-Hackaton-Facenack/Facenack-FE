@@ -72,12 +72,16 @@ function Detail({ postId, memberId, isGuest }: DetailProps) {
       ),
     [postId],
   )
+  const latestLoad = useRef(0)
   const loadComments = useCallback(
-    () =>
-      getComments(postId).then(
-        (data) => setComments(data.comments),
+    () => {
+      const load = ++latestLoad.current
+      return getComments(postId).then(
+        // 늦게 도착한 이전 요청의 응답이 최신 목록을 덮어쓰지 않게 한다.
+        (data) => load === latestLoad.current && setComments(data.comments),
         () => setToast({ message: '댓글을 불러오지 못했어요.', isError: true }),
-      ),
+      )
+    },
     [postId],
   )
 
@@ -349,6 +353,7 @@ function CommentForm({ onSubmit }: { onSubmit: (content: string) => Promise<bool
           maxLength={500}
           autoComplete="off"
           placeholder="댓글을 입력하세요"
+          readOnly={isPending}
           onChange={(event) => setContent(event.target.value)}
           className="h-12 w-full rounded-lg border-2 border-neutral-200 pr-24 pl-3.5 outline-none placeholder:text-neutral-600 focus:border-primary-500"
         />
