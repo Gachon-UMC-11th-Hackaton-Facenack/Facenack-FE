@@ -1,17 +1,25 @@
-import { Link } from 'react-router'
-import Logo from './Logo'
-import NavItem from './NavItem'
+import { Link } from "react-router";
+import Logo from "./Logo";
+import NavItem from "./NavItem";
 
 interface HeaderProps {
   /** 불러오는 중이면 비워 둔다. */
-  nickname?: string
+  nickname?: string;
   /** 없으면 비로그인으로 보고 '로그인' 링크를 보여준다. */
-  onLogout?: () => void
+  onLogout?: () => void;
+  /** true면 아래에 1px 구분선(neutral-200)을 그린다. 03·03-1처럼 배경 그림 위에 놓일 때 쓴다. */
+  bordered?: boolean;
 }
 
-export default function Header({ nickname, onLogout }: HeaderProps) {
+export default function Header({
+  nickname,
+  onLogout,
+  bordered = false,
+}: HeaderProps) {
   return (
-    <header className="flex h-20 items-center justify-between bg-white px-20 whitespace-nowrap">
+    <header
+      className={`flex h-20 items-center justify-between bg-white px-20 whitespace-nowrap ${bordered ? "border-b border-neutral-200" : ""}`}
+    >
       <div className="flex items-center gap-11">
         <Link to="/" className="flex">
           <Logo />
@@ -35,5 +43,5 @@ export default function Header({ nickname, onLogout }: HeaderProps) {
         )}
       </div>
     </header>
-  )
+  );
 }
