@@ -1,7 +1,7 @@
 import { ApiError, request, tokenStorage } from './client'
 
 /** 개발 서버에서 로그인하지 않았으면 서버 대신 예시 데이터를 쓴다. 운영 빌드에는 포함되지 않는다. */
-async function send<T>(path: `/api/${string}`, init?: RequestInit): Promise<T> {
+export async function send<T>(path: `/api/${string}`, init?: RequestInit): Promise<T> {
   if (import.meta.env.DEV && !tokenStorage.get()) {
     const { mockRequest } = await import('../mocks/community')
     return mockRequest(path, init) as T
