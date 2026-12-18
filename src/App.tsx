@@ -6,6 +6,7 @@ import ComponentsPage from "./pages/ComponentsPage";
 import PostDetailPage from "./pages/PostDetailPage";
 import ResultPage from "./pages/ResultPage";
 import LoginPage from "./pages/LoginPage";
+import SignupPage from "./pages/SignupPage";
 import MyPostsPage from "./pages/MyPostsPage";
 
 export default function App() {
@@ -15,15 +16,25 @@ export default function App() {
   return (
     <ErrorBoundary key={key}>
       <Routes>
+        {/* 로그인 */}
         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
 
+        {/* 회원가입 */}
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/02" element={<SignupPage />} />
+
+        {/* 결과 */}
         <Route path="/face/result" element={<ResultPage />} />
+
+        {/* 커뮤니티 */}
         <Route path="/community" element={<CommunityPage />} />
         <Route path="/community/:postId" element={<PostDetailPage />} />
 
+        {/* 내 게시물 */}
         <Route path="/my-posts" element={<MyPostsPage />} />
 
+        {/* 개발/컴포넌트 및 그 외 경로 */}
         <Route path="/components" element={<ComponentsPage />} />
         <Route path="*" element={<ExceptionPage variant="notFound" />} />
       </Routes>
