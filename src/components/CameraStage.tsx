@@ -14,7 +14,7 @@ export default function CameraStage({
 }: CameraStageProps) {
   return (
     <main className="overflow-x-auto">
-      <StoreBackground imageOpacity={backgroundOpacity}>
+      <StoreBackground imageOpacity={backgroundOpacity} fillScreen>
         <div className="relative mx-auto h-[820px] w-[1440px]">{children}</div>
       </StoreBackground>
     </main>
