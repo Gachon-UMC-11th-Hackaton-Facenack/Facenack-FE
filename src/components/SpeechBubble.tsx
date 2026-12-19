@@ -1,4 +1,5 @@
 interface SpeechBubbleProps {
+  /** 줄바꿈(\n)은 그대로 보여 준다. */
   title: string;
   /** 줄바꿈(\n)은 그대로 보여 준다. */
   description: string;
@@ -24,7 +25,9 @@ export default function SpeechBubble({
       className="relative flex w-80 flex-col gap-2 rounded-[24px] border-2 border-primary-500 bg-white px-[22px] py-5"
       style={isPositioned ? { position: "absolute", top, left } : undefined}
     >
-      <h1 className="text-title-m font-normal text-neutral-900">{title}</h1>
+      <h1 className="text-title-m font-normal whitespace-pre-line text-neutral-900">
+        {title}
+      </h1>
       <p className="text-caption whitespace-pre-line text-neutral-600">
         {description}
       </p>

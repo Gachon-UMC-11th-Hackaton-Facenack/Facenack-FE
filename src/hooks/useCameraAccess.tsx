@@ -3,11 +3,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 /** 03-1에서 보여 줄 원인: 권한 거부 / 카메라 없음 / 그 외(스트림 초기화 실패 등) */
 export type CameraErrorType = "permission" | "not-found" | "unknown";
 
-/** 03 → 04 / 03-1 이동 경로. 04(촬영) 화면이 생기면 App.tsx에 capture 라우트를 연결한다. */
+/** 03 → 04 → 05 / 03-1 이동 경로. */
 export const CAMERA_ROUTES = {
   guide: "/face",
   unavailable: "/face/camera-error",
   capture: "/face/capture",
+  // TODO: 05 분석 화면을 만들 때 이 경로로 App.tsx에 라우트를 연결한다(경로가 다르면 여기만 바꾼다).
+  analyze: "/face/analyze",
 } as const;
 
 export type CameraResult =

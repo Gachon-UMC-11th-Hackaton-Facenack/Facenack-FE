@@ -28,6 +28,7 @@ export default function Header({
           <NavItem to="/face">과자상 보기</NavItem>
           <NavItem to="/community">커뮤니티</NavItem>
           <NavItem to="/my-posts">내 게시물</NavItem>
+          <NavItem to="/snack-book">과자 도감</NavItem>
         </nav>
       </div>
       <div className="flex items-center gap-5">
