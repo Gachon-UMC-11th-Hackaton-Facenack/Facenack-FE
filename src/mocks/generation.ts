@@ -6,9 +6,9 @@ export const mockGeneration: Generation = {
   generationId: 0,
   snack: { snackId: 3, name: '초코버섯', imageUrl: '', snackGrade: 'NORMAL' },
   rankings: [
-    { rank: 1, snackId: 3, name: '초코버섯', similarity: 87 },
-    { rank: 2, snackId: 7, name: '콘칩', similarity: 64 },
-    { rank: 3, snackId: 5, name: '어니언링', similarity: 51 },
+    { rank: 1, snackId: 3, name: '초코버섯', similarity: 87, packageImageUrl: '' },
+    { rank: 2, snackId: 7, name: '콘칩', similarity: 64, packageImageUrl: '' },
+    { rank: 3, snackId: 5, name: '어니언링', similarity: 51, packageImageUrl: '' },
   ],
   reasons: [
     { title: '둥글게 내려온 앞머리', description: '초코 갓의 동그란\n곡선과 닮았어요.' },

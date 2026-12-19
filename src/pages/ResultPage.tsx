@@ -64,7 +64,7 @@ export default function ResultPage() {
                 <p className="min-h-6 text-neutral-600">{nickname && `${nickname} 님은`}</p>
                 <h1 className="text-display">{title}</h1>
               </div>
-              <Ranking rankings={generation.rankings} snack={generation.snack} isRare={isRare} />
+              <Ranking rankings={generation.rankings} isRare={isRare} />
               <section>
                 <h2 className="text-heading">이 과자가 뽑힌 이유</h2>
                 <ul className="mt-3 grid grid-cols-3 gap-2.5">
@@ -256,9 +256,8 @@ const RANK_STYLES = [
 
 function Ranking({
   rankings,
-  snack,
   isRare,
-}: Pick<Generation, 'rankings' | 'snack'> & { isRare: boolean }) {
+}: Pick<Generation, 'rankings'> & { isRare: boolean }) {
   const topThree = rankings.toSorted((a, b) => a.rank - b.rank).slice(0, 3)
 
   return (
@@ -283,8 +282,7 @@ function Ranking({
                 className={`absolute ${isFirst ? '-top-[31px] w-[63px]' : '-top-[24px] w-14'}`}
               />
               <CompositePhoto
-                // 서버가 packageImageUrl을 아직 주지 않으면 1위만 대표 과자 사진을 쓴다.
-                src={packageImageUrl ?? (snackId === snack.snackId ? snack.imageUrl : undefined)}
+                src={packageImageUrl}
                 alt=""
                 className={`rounded-2xl ${isFirst ? 'size-28' : 'size-22'}`}
               />
