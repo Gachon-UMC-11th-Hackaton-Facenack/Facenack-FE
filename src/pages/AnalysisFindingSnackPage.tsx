@@ -1,10 +1,8 @@
-import stage1 from '../assets/bar/stage1.svg'
 import AnalysisLoadingLayout, { type AnalysisLoadingLayoutProps } from '../components/AnalysisLoadingLayout'
 import type { AnalysisStageConfig } from '../types/analysis'
 
 const CONFIG: AnalysisStageConfig = {
   pose: 'peek',
-  barSrc: stage1,
   bundleWidth: 274,
   title: '닮은 과자를 찾고 있어요',
   subtitle: '잠시만 기다려 주세요.',
