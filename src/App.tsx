@@ -7,6 +7,7 @@ import FaceCapturePage from "./pages/FaceCapturePage";
 import CommunityPage from "./pages/CommunityPage";
 import ComponentsPage from "./pages/ComponentsPage";
 import PostDetailPage from "./pages/PostDetailPage";
+import AnalyzePage from "./pages/AnalyzePage";
 import ResultPage from "./pages/ResultPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/face/capture" element={<FaceCapturePage />} />
 
         {/* 결과 */}
+        <Route path="/face/analyze" element={<AnalyzePage />} />
         <Route path="/face/result" element={<ResultPage />} />
 
         {/* 커뮤니티 */}
