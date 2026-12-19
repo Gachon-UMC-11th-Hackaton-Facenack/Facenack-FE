@@ -9,8 +9,7 @@ import NavItem from '../NavItem'
 export default function OnboardingHeader() {
   return (
     <header className="flex min-h-20 flex-wrap items-center justify-between gap-x-4 bg-white px-4 py-2 whitespace-nowrap sm:px-10 xl:px-20">
-      {/* 로고는 온보딩 화면에 머문다. ('/'는 현재 로그인 화면이다.) */}
-      <Link to="/onboarding" className="flex">
+      <Link to="/" className="flex">
         <Logo />
       </Link>
       <nav aria-label="주요 메뉴" className="flex gap-1">

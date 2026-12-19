@@ -25,10 +25,10 @@ export default function App() {
     <ErrorBoundary key={key}>
       <Routes>
         {/* 온보딩 */}
+        <Route path="/" element={<OnboardingPage />} />
         <Route path="/onboarding" element={<OnboardingPage />} />
 
         {/* 로그인 */}
-        <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
 
         {/* 회원가입 */}
