@@ -32,8 +32,6 @@ export type CompositeFailedState = AnalyzeRouteState;
 /** 단계별로 달라지는 값만 모은 설정. AnalysisLoadingLayout에 주입한다. */
 export interface AnalysisStageConfig {
   pose: "peek" | "expect";
-  /** stage1.svg / stage2.svg. 트랙(#EEFAE4)과 채움(#4C9E55)이 함께 들어 있는 440×14 그림이다. */
-  barSrc: string;
   /** 마스코트 + 문구 묶음의 가로 폭(px). 좁은 화면에서는 100%까지 줄어든다. */
   bundleWidth: number;
   title: string;

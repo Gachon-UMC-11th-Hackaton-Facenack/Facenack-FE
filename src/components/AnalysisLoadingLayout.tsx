@@ -5,7 +5,7 @@ import type { AnalysisStageConfig } from '../types/analysis'
 
 export interface AnalysisLoadingLayoutProps {
   config: AnalysisStageConfig
-  /** 0~100. 화면에는 stage 그림이 그대로 보이고, 이 값은 스크린 리더용 진행률이다. */
+  /** 0~100. 진행 바의 채움 너비로 쓴다. */
   progress: number
   onCancel: () => void
   nickname?: string
@@ -14,7 +14,7 @@ export interface AnalysisLoadingLayoutProps {
 
 /** 05 분석 중 공통 뼈대. 단계마다 달라지는 값은 config로만 받는다. */
 export default function AnalysisLoadingLayout({
-  config: { pose, barSrc, bundleWidth, title, subtitle },
+  config: { pose, bundleWidth, title, subtitle },
   progress,
   onCancel,
   nickname,
@@ -39,19 +39,19 @@ export default function AnalysisLoadingLayout({
           </div>
 
           <div className="flex w-[344px] max-w-full flex-col items-center gap-7 sm:w-[440px]">
-            {/*
-              stage1/stage2.svg는 440×14 알약 모양(반지름 7)이라 둘러싼 요소에 rounded-sm + overflow-hidden을 주면
-              양 끝이 잘린다. 그림 그대로 두고 둘러싼 요소에는 둥근 모서리/clip을 쓰지 않는다.
-            */}
             <div
               role="progressbar"
               aria-label="분석 진행률"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={progress}
-              className="h-3.5 w-full"
+              className="h-3.5 w-full rounded-full bg-primary-100"
             >
-              <img src={barSrc} alt="" width={440} height={14} className="block h-3.5 w-full" />
+              {/* 진행률은 0.5초마다 갱신되므로 같은 시간 동안 일정한 속도로 따라가게 해 끊겨 보이지 않게 한다. */}
+              <div
+                className="h-3.5 min-w-3.5 rounded-full bg-primary-500 transition-[width] duration-500 ease-linear"
+                style={{ width: `${progress}%` }}
+              />
             </div>
             <Button variant="secondary" className="rounded-2xl!" onClick={onCancel}>
               취소
