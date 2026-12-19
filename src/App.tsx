@@ -15,6 +15,7 @@ import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import MyPostsPage from "./pages/MyPostsPage";
 import SnackBookPage from "./pages/SnackBookPage";
+import OnboardingPage from "./pages/OnboardingPage";
 
 export default function App() {
   // 이동할 때마다(같은 주소로 다시 이동해도) 오류 화면에서 벗어나도록 key로 경계를 새로 만든다.
@@ -23,6 +24,9 @@ export default function App() {
   return (
     <ErrorBoundary key={key}>
       <Routes>
+        {/* 온보딩 */}
+        <Route path="/onboarding" element={<OnboardingPage />} />
+
         {/* 로그인 */}
         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
