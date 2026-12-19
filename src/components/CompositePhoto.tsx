@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 interface CompositePhotoProps {
-  src?: string
+  src?: string | null
   alt: string
   /** 크기와 비율을 지정한다. 예: "aspect-square w-full" */
   className?: string

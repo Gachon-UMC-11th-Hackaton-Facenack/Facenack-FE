@@ -64,7 +64,7 @@ export function mockRequest(path: string, init?: RequestInit): unknown {
     reported.add(url.pathname)
     return { reportId: reported.size }
   }
-  if (type === 'me' && id === 'snacks') return { snacks: mockSnackBook() }
+  if (type === 'users' && id === 'me' && child === 'snack-collections') return mockSnackBook()
   if (type === 'me') {
     // /my-posts?empty 로 게시물 없음 화면을 확인한다.
     const isEmpty = new URLSearchParams(location.search).has('empty')
