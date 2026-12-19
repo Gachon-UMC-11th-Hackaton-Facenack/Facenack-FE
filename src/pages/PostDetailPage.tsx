@@ -165,7 +165,7 @@ function Detail({ postId, memberId, isGuest }: DetailProps) {
           <div className="flex min-w-0 grow flex-col">
             <p className="mt-0.5 text-neutral-600">{post.writer.nickname}</p>
             <h1 className="mt-1.5 text-display">{title}</h1>
-            <p className="mt-3 truncate">{post.content}</p>
+            <p className="mt-3 break-words">{post.content}</p>
             <div className="mt-6 flex items-center gap-5">
               <button
                 type="button"
