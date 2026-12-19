@@ -129,7 +129,8 @@ function PhotoPanel({ title, snack, facePhotoUrl, compositeUrl, isRare }: PhotoP
   const saveImage = async () => {
     setIsSaveFailed(false)
     try {
-      const response = await fetch(compositeUrl)
+      // <img>로 먼저 받은 캐시(CORS 헤더 없음)를 재사용하면 fetch가 막히므로 캐시를 건너뛴다.
+      const response = await fetch(compositeUrl, { cache: 'reload' })
       if (!response.ok) throw new Error(`이미지 요청 실패: ${response.status}`)
       const blob = await response.blob()
       const url = URL.createObjectURL(blob)
