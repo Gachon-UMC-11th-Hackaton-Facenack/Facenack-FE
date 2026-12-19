@@ -13,7 +13,7 @@ export default function EmptyState({ pose, title, description, action }: EmptySt
   return (
     <div className="flex flex-col items-center text-center">
       <Mascot pose={pose} />
-      <h2 className="mt-4 text-title-l">{title}</h2>
+      <h2 className="mt-4 text-title-l whitespace-pre-line">{title}</h2>
       {description && <p className="mt-2 text-neutral-600">{description}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
