@@ -138,7 +138,7 @@ function Progress({ collected, total }: { collected: number; total: number }) {
       >
         <div
           className="h-3 min-w-3 rounded-full bg-primary-500"
-          style={{ width: `${(collected / total) * 100}%` }}
+          style={{ width: `${total ? (collected / total) * 100 : 0}%` }}
         />
       </div>
     </div>
