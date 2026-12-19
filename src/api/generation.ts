@@ -17,6 +17,8 @@ export interface Generation {
     snackId: number;
     name: string;
     similarity: number;
+    /** 과자 봉투 사진 */
+    packageImageUrl?: string;
   }[];
   reasons: { title: string; description: string }[];
   messages: { mild: string; spicy: string };

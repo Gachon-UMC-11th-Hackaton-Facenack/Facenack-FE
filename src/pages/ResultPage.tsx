@@ -267,7 +267,7 @@ function Ranking({
     >
       <h2 className="text-heading">닮은 과자 순위</h2>
       <ol className="mt-[30px] flex items-end gap-3">
-        {topThree.map(({ snackId, name, similarity }, index) => {
+        {topThree.map(({ snackId, name, similarity, packageImageUrl }, index) => {
           const { crown, card } = RANK_STYLES[index]
           const isFirst = index === 0
 
@@ -283,8 +283,8 @@ function Ranking({
                 className={`absolute ${isFirst ? '-top-[31px] w-[63px]' : '-top-[24px] w-14'}`}
               />
               <CompositePhoto
-                // TODO: rankings에 이미지 주소가 추가되면 2, 3위 사진도 보여준다.
-                src={snackId === snack.snackId ? snack.imageUrl : undefined}
+                // 서버가 packageImageUrl을 아직 주지 않으면 1위만 대표 과자 사진을 쓴다.
+                src={packageImageUrl ?? (snackId === snack.snackId ? snack.imageUrl : undefined)}
                 alt=""
                 className={`rounded-2xl ${isFirst ? 'size-28' : 'size-22'}`}
               />
