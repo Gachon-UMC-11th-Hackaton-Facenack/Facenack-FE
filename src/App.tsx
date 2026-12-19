@@ -8,6 +8,8 @@ import CommunityPage from "./pages/CommunityPage";
 import ComponentsPage from "./pages/ComponentsPage";
 import PostDetailPage from "./pages/PostDetailPage";
 import AnalyzePage from "./pages/AnalyzePage";
+import CompositeFailedPage from "./pages/CompositeFailedPage";
+import FaceNotDetectedPage from "./pages/FaceNotDetectedPage";
 import ResultPage from "./pages/ResultPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
@@ -36,6 +38,11 @@ export default function App() {
 
         {/* 결과 */}
         <Route path="/face/analyze" element={<AnalyzePage />} />
+        <Route
+          path="/face/analyze/face-error"
+          element={<FaceNotDetectedPage />}
+        />
+        <Route path="/face/analyze/failed" element={<CompositeFailedPage />} />
         <Route path="/face/result" element={<ResultPage />} />
 
         {/* 커뮤니티 */}

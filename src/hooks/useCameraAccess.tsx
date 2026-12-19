@@ -8,8 +8,13 @@ export const CAMERA_ROUTES = {
   guide: "/face",
   unavailable: "/face/camera-error",
   capture: "/face/capture",
-  // TODO: 05 분석 화면을 만들 때 이 경로로 App.tsx에 라우트를 연결한다(경로가 다르면 여기만 바꾼다).
   analyze: "/face/analyze",
+  /** 05 → 06 */
+  result: "/face/result",
+  /** 05 → 05-1 얼굴 인식 실패 */
+  faceNotDetected: "/face/analyze/face-error",
+  /** 05 → 05-2 합성 실패·시간 초과 */
+  compositeFailed: "/face/analyze/failed",
 } as const;
 
 export type CameraResult =
