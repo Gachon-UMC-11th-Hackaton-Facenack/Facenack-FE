@@ -12,7 +12,7 @@ const VARIANTS = {
 
 /**
  * 없는 주소(notFound)와 예기치 않은 오류(error)를 보여 준다. 비로그인도 볼 수 있다.
- * 처음으로: 로그인한 사용자는 촬영 화면(/face), 아니면 로그인 없이 볼 수 있는 커뮤니티로 보낸다.
+ * 처음으로: 로그인한 사용자는 촬영 화면(/face), 아니면 첫 화면인 온보딩(/)으로 보낸다.
  */
 export default function ExceptionPage({ variant }: { variant: keyof typeof VARIANTS }) {
   const navigate = useNavigate()
@@ -25,7 +25,7 @@ export default function ExceptionPage({ variant }: { variant: keyof typeof VARIA
         <EmptyState
           {...VARIANTS[variant]}
           action={
-            <Button onClick={() => navigate(tokenStorage.get() ? '/face' : '/community')}>처음으로</Button>
+            <Button onClick={() => navigate(tokenStorage.get() ? '/face' : '/')}>처음으로</Button>
           }
         />
       </main>
