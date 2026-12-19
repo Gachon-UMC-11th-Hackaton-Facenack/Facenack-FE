@@ -49,7 +49,7 @@ export default function AnalysisLoadingLayout({
             >
               {/* 진행률은 0.5초마다 갱신되므로 같은 시간 동안 일정한 속도로 따라가게 해 끊겨 보이지 않게 한다. */}
               <div
-                className="h-3.5 min-w-3.5 rounded-full bg-primary-500 transition-[width] duration-500 ease-linear"
+                className="h-3.5 min-w-3.5 rounded-full bg-primary-500 transition-[width] duration-500 ease-linear motion-reduce:transition-none"
                 style={{ width: `${progress}%` }}
               />
             </div>
