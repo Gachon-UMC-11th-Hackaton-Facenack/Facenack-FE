@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import liveKiosk from "../assets/Kiosk-live.svg";
-import photoKiosk from "../assets/Kiosk-photo.svg";
+import liveKiosk from "../assets/Kiosk/live.svg";
+import photoKiosk from "../assets/Kiosk/photo.svg";
 
 export type CaptureKioskVariant = "live" | "review";
 
