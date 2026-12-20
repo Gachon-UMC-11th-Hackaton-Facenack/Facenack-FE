@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Navigate, useLocation } from "react-router";
 import LeaveConfirmModal from "../components/LeaveConfirmModal";
 import { CAMERA_ROUTES } from "../hooks/useCameraAccess";
@@ -14,6 +15,8 @@ import type { AnalyzeRouteState } from "./FaceCapturePage";
 export default function AnalyzePage() {
   const { nickname, logout } = useMember();
   const state = useLocation().state as AnalyzeRouteState | null;
+  // 로그아웃은 토큰부터 지우므로, 나가기를 확인받은 뒤에만 실행한다.
+  const [confirmLogout, setConfirmLogout] = useState(false);
   const { stage, progress, cancel, leaveBlocker } = useSnackAnalysis(state);
 
   // 새로고침하면 사진이 사라지므로 촬영 안내부터 다시 한다.
@@ -29,12 +32,18 @@ export default function AnalyzePage() {
         progress={progress}
         onCancel={cancel}
         nickname={nickname}
-        onLogout={logout}
+        onLogout={logout && (() => setConfirmLogout(true))}
       />
       {leaveBlocker.state === "blocked" && (
         <LeaveConfirmModal
           onStay={() => leaveBlocker.reset()}
           onLeave={() => leaveBlocker.proceed()}
+        />
+      )}
+      {confirmLogout && (
+        <LeaveConfirmModal
+          onStay={() => setConfirmLogout(false)}
+          onLeave={() => logout?.()}
         />
       )}
     </>
