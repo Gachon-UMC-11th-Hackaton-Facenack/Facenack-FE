@@ -7,7 +7,7 @@ import Input from "../components/Input";
 import Logo from "../components/Logo";
 import TermsModal from "../components/TermsModal";
 import type { TermsType } from "../data/terms";
-import illustration from "../assets/auth-illustration.png";
+import illustration from "../assets/auth-illustration.svg";
 
 interface SignupForm {
   loginId: string;
@@ -88,6 +88,15 @@ export default function SignupPage() {
     (field) => !validateField(field, form),
   );
   const canSubmit = allAgreed && allFieldsValid && !isSubmitting;
+
+  // allAgreed는 4개 값에서 파생되므로, 개별 해제 시 전체 동의가 자동으로 풀리고 4개가 모두 켜지면 자동으로 켜진다.
+  const setAllAgreements = (checked: boolean) =>
+    setAgreements({
+      age: checked,
+      service: checked,
+      privacy: checked,
+      face: checked,
+    });
 
   const updateField = (field: SignupField, value: string) => {
     const nextForm = { ...form, [field]: value };
@@ -253,7 +262,14 @@ export default function SignupPage() {
                   error={errors.nickname}
                 />
               </div>
-              <div className="flex flex-col gap-3 py-1">
+              <div className="flex w-full flex-col gap-3 py-1.5">
+                <Checkbox
+                  label="전체 동의"
+                  name="agreeAll"
+                  checked={allAgreed}
+                  onChange={(event) => setAllAgreements(event.target.checked)}
+                />
+                <hr className="h-px w-full border-0 bg-neutral-200" />
                 {AGREEMENT_ITEMS.map((item) => (
                   <div key={item.key}>
                     <Checkbox
