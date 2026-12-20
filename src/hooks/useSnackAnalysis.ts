@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useBlocker, useNavigate } from 'react-router'
 import { ApiError } from '../api/client'
 import { createGeneration } from '../api/generation'
 import type { AnalyzeRouteState } from '../pages/FaceCapturePage'
@@ -114,6 +114,20 @@ export function useSnackAnalysis(state: AnalyzeRouteState | null) {
     }
   }, [photo, facePhotoUrl, navigate, settle])
 
+  // 분석이 끝나기 전에 다른 화면으로 나가려 하면(메뉴·뒤로가기) 막고 확인을 받는다.
+  // 결과·실패·취소로 정리된 뒤(settledRef)의 이동은 막지 않는다.
+  const leaveBlocker = useBlocker(() => !!photo && !settledRef.current)
+
+  // 새로고침·탭 닫기는 브라우저 기본 경고로 확인한다.
+  useEffect(() => {
+    if (!photo) return
+    const warn = (event: BeforeUnloadEvent) => {
+      if (!settledRef.current) event.preventDefault()
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [photo])
+
   /** 취소: 요청을 중단하고 사진을 정리한 뒤 이전 화면(04)으로 돌아간다. */
   const cancel = useCallback(() => {
     if (!settle()) return
@@ -123,5 +137,5 @@ export function useSnackAnalysis(state: AnalyzeRouteState | null) {
     navigate(-1)
   }, [facePhotoUrl, navigate, settle])
 
-  return { stage, progress, cancel }
+  return { stage, progress, cancel, leaveBlocker }
 }

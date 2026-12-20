@@ -1,4 +1,5 @@
 import { Navigate, useLocation } from "react-router";
+import LeaveConfirmModal from "../components/LeaveConfirmModal";
 import { CAMERA_ROUTES } from "../hooks/useCameraAccess";
 import { useMember } from "../hooks/useMember";
 import { useSnackAnalysis } from "../hooks/useSnackAnalysis";
@@ -13,7 +14,7 @@ import type { AnalyzeRouteState } from "./FaceCapturePage";
 export default function AnalyzePage() {
   const { nickname, logout } = useMember();
   const state = useLocation().state as AnalyzeRouteState | null;
-  const { stage, progress, cancel } = useSnackAnalysis(state);
+  const { stage, progress, cancel, leaveBlocker } = useSnackAnalysis(state);
 
   // 새로고침하면 사진이 사라지므로 촬영 안내부터 다시 한다.
   if (!state) return <Navigate to={CAMERA_ROUTES.guide} replace />;
@@ -23,11 +24,19 @@ export default function AnalyzePage() {
       ? AnalysisCompositingPage
       : AnalysisFindingSnackPage;
   return (
-    <View
-      progress={progress}
-      onCancel={cancel}
-      nickname={nickname}
-      onLogout={logout}
-    />
+    <>
+      <View
+        progress={progress}
+        onCancel={cancel}
+        nickname={nickname}
+        onLogout={logout}
+      />
+      {leaveBlocker.state === "blocked" && (
+        <LeaveConfirmModal
+          onStay={() => leaveBlocker.reset()}
+          onLeave={() => leaveBlocker.proceed()}
+        />
+      )}
+    </>
   );
 }
