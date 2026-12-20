@@ -1,6 +1,5 @@
-// TODO: Kiosk.png / EKiosk.png는 공유받은 zip에 없다. 로컬 src/assets/에 있는 파일명 그대로 import한다.
-import errorKiosk from "../assets/EKiosk.png";
-import offKiosk from "../assets/Kiosk.png";
+import errorKiosk from "../assets/Kiosk/error.svg";
+import offKiosk from "../assets/Kiosk/Kiosk.svg";
 
 export type KioskState = "off" | "error";
 
@@ -22,7 +21,7 @@ interface KioskProps {
   ctaClassName?: string;
 }
 
-/** 640×748, Figma 기준 top 72 / left 430. CTA는 PNG의 pill 버튼 위에 덮은 실제 <button>이다. */
+/** 640×748, Figma 기준 top 72 / left 430. CTA는 SVG의 pill 버튼 위에 덮은 실제 <button>이다. */
 export default function Kiosk({
   state,
   ctaLabel,
@@ -48,14 +47,14 @@ export default function Kiosk({
         className="block h-full w-full object-contain"
       />
 
-      {/* TODO: 실제 PNG를 보고 notice 위치(bottom 값)를 맞춘다. */}
+      {/* TODO: 실제 SVG를 보고 notice 위치(bottom 값)를 맞춘다. */}
       {notice && (
         <p className="absolute inset-x-12 bottom-32 text-center text-caption text-neutral-600">
           {notice}
         </p>
       )}
 
-      {/* PNG에 그려진 pill 버튼 위에 덮는 클릭 영역. 평소엔 투명, 로딩 중에만 초록 pill로 문구를 바꿔 보여 준다. */}
+      {/* SVG에 그려진 pill 버튼 위에 덮는 클릭 영역. 평소엔 투명, 로딩 중에만 초록 pill로 문구를 바꿔 보여 준다. */}
       <button
         type="button"
         onClick={onCtaClick}
