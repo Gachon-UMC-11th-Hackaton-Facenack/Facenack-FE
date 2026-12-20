@@ -1,3 +1,6 @@
+import snackFace from '../../assets/onboarding/snack-face.svg'
+import Reveal from './Reveal'
+
 // TODO: 닮은 이유 2·3번 카드의 설명 문구가 확정되지 않았다. 확정되면 description만 바꾼다.
 const PLACEHOLDER_DESCRIPTION = '닮은 이유 설명이 들어갈 자리예요.'
 
@@ -12,17 +15,21 @@ export default function ResultExampleSection() {
   return (
     <section aria-labelledby="onboarding-result-title">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-12 px-5 py-16 sm:px-10 xl:flex-row xl:px-16 min-[1440px]:p-[120px]">
-        {/* TODO: 결과 예시 이미지 및 파일명 미정. 확정되면 src/assets/onboarding/ 아래에 넣고 이 칸을 <img>로 바꾼다. (600×600) */}
-        <div
-          role="img"
-          aria-label="결과 예시 사진 (준비 중)"
-          className="flex aspect-square w-full max-w-[600px] shrink-0 items-center justify-center rounded-xl bg-neutral-200 text-neutral-600"
-        >
-          결과 예시 사진
-        </div>
+        {/* 600×600 */}
+        <Reveal variant="pop" className="w-full max-w-[600px] shrink-0">
+          <img
+            src={snackFace}
+            alt="초코버섯상 결과 예시 사진"
+            width={600}
+            height={600}
+            loading="lazy"
+            decoding="async"
+            className="aspect-square w-full rounded-xl bg-neutral-200 object-cover"
+          />
+        </Reveal>
 
         <div className="flex w-full max-w-[496px] flex-col gap-10 break-keep">
-          <div className="flex flex-col gap-2">
+          <Reveal delay={250} className="flex flex-col gap-2">
             <p className="text-heading text-primary-600">이런 결과를 받아요</p>
             <h2
               id="onboarding-result-title"
@@ -30,16 +37,19 @@ export default function ResultExampleSection() {
             >
               초코버섯상
             </h2>
-          </div>
+          </Reveal>
           <ul className="flex flex-col gap-3">
-            {REASONS.map((reason) => (
-              <li
+            {REASONS.map((reason, index) => (
+              <Reveal
+                as="li"
                 key={reason.title}
+                variant="tag"
+                delay={450 + index * 130}
                 className="flex w-full flex-col gap-1 rounded-xl bg-neutral-100 px-6 py-5"
               >
                 <h3 className="text-heading text-neutral-900">{reason.title}</h3>
                 <p className="text-body text-neutral-700">{reason.description}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

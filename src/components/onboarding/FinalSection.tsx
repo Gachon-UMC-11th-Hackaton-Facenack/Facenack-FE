@@ -1,6 +1,7 @@
 import Button from '../Button'
 import mascot3d from '../../assets/mascot/3D.svg'
 import type { TermsType } from '../../data/terms'
+import Reveal from './Reveal'
 
 interface FinalSectionProps {
   onEnter: () => void
@@ -16,21 +17,32 @@ export default function FinalSection({ onEnter, onOpenTerms }: FinalSectionProps
       className="flex min-h-[700px] flex-col bg-[#00313F] text-white"
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-8 px-5 py-16 text-center break-keep">
-        <img src={mascot3d} alt="" aria-hidden="true" width={240} height={240} className="size-[240px] max-w-full" />
-        <h2
-          id="onboarding-final-title"
-          className="text-[32px] leading-10 sm:text-[44px] sm:leading-[56px] lg:text-[56px] lg:leading-[70px]"
-        >
-          내 과자상, 지금 확인해 볼까요?
-        </h2>
-        <div className="flex flex-col items-center gap-4">
-          <Button
-            onClick={onEnter}
-            className="!h-16 w-[480px] max-w-full !rounded-full !text-[24px] !leading-8 sm:!h-20 sm:!text-[32px] sm:!leading-10"
+        <Reveal variant="pop">
+          <img src={mascot3d} alt="" aria-hidden="true" width={240} height={240} className="size-[240px] max-w-full" />
+        </Reveal>
+        <Reveal delay={120}>
+          <h2
+            id="onboarding-final-title"
+            className="text-[32px] leading-10 sm:text-[44px] sm:leading-[56px] lg:text-[56px] lg:leading-[70px]"
           >
-            편의점 입장하기
-          </Button>
-          <p className="text-caption">얼굴 사진은 동의를 받은 뒤에만 찍어요.</p>
+            내 과자상, 지금 확인해 볼까요?
+          </h2>
+        </Reveal>
+        <div className="flex w-full flex-col items-center gap-4">
+          {/* 위에서 톡 내려앉은 뒤, 버튼 둘레의 링이 은은하게 퍼지며 클릭을 유도한다. */}
+          <Reveal variant="drop" delay={280} className="w-[480px] max-w-full">
+            <div className="onb-cta">
+              <Button
+                onClick={onEnter}
+                className="!h-16 w-full !rounded-full !text-[24px] !leading-8 sm:!h-20 sm:!text-[32px] sm:!leading-10"
+              >
+                편의점 입장하기
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={440}>
+            <p className="text-caption">얼굴 사진은 동의를 받은 뒤에만 찍어요.</p>
+          </Reveal>
         </div>
       </div>
 
