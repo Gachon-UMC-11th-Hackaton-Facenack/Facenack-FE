@@ -10,7 +10,7 @@ export function prefersReducedMotion(): boolean {
  * - IntersectionObserver가 없거나 모션 줄이기 설정이면 바로 true: 내용이 숨은 채로 남지 않게 한다.
  * - 콜백 ref를 돌려주므로 div·li 등 어떤 요소에도 붙일 수 있고, 언마운트 시 observer를 해제한다.
  */
-export function useInView(rootMargin = '0px 0px -8% 0px') {
+export function useInView(rootMargin = '0px') {
   const [node, setNode] = useState<Element | null>(null)
   const [seen, setSeen] = useState(false)
   // 관찰이 필요 없는 환경은 렌더 중에 정해 effect 안의 setState를 피한다.
